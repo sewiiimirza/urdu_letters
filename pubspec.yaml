@@ -19,8 +19,12 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/logo/
     - assets/characters/
-    - assets/icons/
-    - assets/illustrations/
-    - assets/ui/
+    - assets/controls/
+    - assets/decorations/
+    - assets/logo/
+    - assets/navigation/
+    - assets/objects/
+    - assets/onboarding/
+    - assets/preview/
+    - assets/splash/
