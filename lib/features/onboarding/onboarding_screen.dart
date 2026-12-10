@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../core/constants/app_dimensions.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_dimensions.dart';
+import '../../core/constants/asset_paths.dart';
 import '../../core/constants/onboarding_content.dart';
 import '../../core/widgets/app_background.dart';
+import '../../core/widgets/app_card.dart';
 import 'providers/onboarding_provider.dart';
 import 'widgets/onboarding_controls.dart';
 import 'widgets/onboarding_page_indicator.dart';
@@ -38,7 +40,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       );
       return;
     }
-
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Home screen is coming soon.')),
     );
@@ -78,20 +79,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   right: dimensions.cardSideInset,
                   bottom: 0,
                   height: constraints.maxHeight * dimensions.cardHeightFactor,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: AppColors.common.white,
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(dimensions.cardTopRadius),
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.splash.cloudShadow,
-                          blurRadius: 16,
-                          offset: const Offset(0, -3),
-                        ),
-                      ],
+                  child: AppCard(
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(dimensions.cardTopRadius),
                     ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.splash.cloudShadow,
+                        blurRadius: dimensions.cardShadowBlur,
+                        offset: Offset(0, dimensions.cardShadowOffsetY),
+                      ),
+                    ],
+                    child: const SizedBox.expand(),
                   ),
                 ),
                 Positioned(
@@ -101,7 +100,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   height: dimensions.foregroundGardenHeight,
                   child: IgnorePointer(
                     child: Image.asset(
-                      'assets/decorations/flower_bush.png',
+                      AssetPaths.flowerBush,
                       fit: BoxFit.contain,
                       alignment: Alignment.bottomLeft,
                     ),
@@ -114,7 +113,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   height: dimensions.foregroundGardenHeight,
                   child: IgnorePointer(
                     child: Image.asset(
-                      'assets/decorations/flower_patch.png',
+                      AssetPaths.flowerPatch,
                       fit: BoxFit.contain,
                       alignment: Alignment.bottomRight,
                     ),
