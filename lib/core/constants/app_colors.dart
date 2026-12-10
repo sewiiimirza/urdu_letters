@@ -42,6 +42,19 @@ class HomeColors {
   final Color icon = const Color(0xFF6D35B5);
   final Color cardSurface = const Color(0xEAF7FDFF);
   final Color bannerSurface = const Color(0xE6DFF4FF);
+  final Color settingsSurface = const Color(0xFFFFFFFF);
+  final Color settingsShadow = const Color(0x333B72A8);
+  final List<Color> lessonCardColors = const [
+    Color(0xFFFFE6A8), Color(0xFFFFDCEB), Color(0xFFDDF2FF), Color(0xFFE5F8D8),
+  ];
+  final List<Color> lessonCardHighlights = const [
+    Color(0xFFFFF3D2), Color(0xFFFFEEF5), Color(0xFFF0FAFF), Color(0xFFF3FCEB),
+  ];
+  final Color heroText = const Color(0xFF28105F);
+  final Color heroSubtitle = const Color(0xFF574B78);
+  final Color heroButton = const Color(0xFF8128D5);
+  final Color heroButtonText = Colors.white;
+  final Color heroGlow = const Color(0x99FFFFFF);
   final Color avatarSurface = const Color(0xFFFFE9A8);
   final Color selectedChip = const Color(0xFF8128D5);
   final Color selectedChipText = Colors.white;
