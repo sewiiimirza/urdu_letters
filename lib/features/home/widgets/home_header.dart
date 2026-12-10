@@ -1,5 +1,6 @@
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_dimensions.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/asset_paths.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/app_text.dart';
@@ -20,8 +21,8 @@ class HomeHomeHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppText('Hello, Learner! 👋', variant: AppTextVariant.heading),
-              AppText('Ready for a little learning?'),
+              AppText(AppStrings.greeting, variant: AppTextVariant.heading),
+              AppText(AppStrings.greetingSubtitle),
             ],
           ),
         ),
