@@ -6,6 +6,7 @@ abstract final class AppColors {
   static const splash = SplashColors();
   static const onboarding = OnboardingColors();
   static const common = CommonColors();
+  static const home = HomeColors();
 }
 
 class SplashColors {
@@ -32,6 +33,27 @@ class OnboardingColors {
   final Color activeIndicator = const Color(0xFFFFC928);
   final Color inactiveIndicator = const Color(0xFFB9DDEB);
   final Color skipText = const Color(0xFF21105F);
+}
+
+class HomeColors {
+  const HomeColors();
+  final Color text = const Color(0xFF21105F);
+  final Color mutedText = const Color(0xFF68658A);
+  final Color icon = const Color(0xFF6D35B5);
+  final Color cardSurface = const Color(0xEAF7FDFF);
+  final Color bannerSurface = const Color(0xE6DFF4FF);
+  final Color avatarSurface = const Color(0xFFFFE9A8);
+  final Color selectedChip = const Color(0xFF8128D5);
+  final Color selectedChipText = Colors.white;
+  final Color cardBorder = const Color(0xFFD4EAF7);
+  final Color progressSurface = const Color(0xE6F1F8FF);
+  final Color progressTrack = const Color(0xFFD7EAF4);
+  final Color progressFill = const Color(0xFFFFC928);
+  final Color navSurface = const Color(0xF2F8FCFF);
+  final Color selectedNav = const Color(0xFF8128D5);
+  final List<Color> activityColors = const [Color(0xFFE8F5FF), Color(0xFFEAF8E9), Color(0xFFF4E9FF)];
+  final List<BoxShadow> cardShadow = const [BoxShadow(color: Color(0x26398DC5), blurRadius: 14, offset: Offset(0, 5))];
+  final List<BoxShadow> navShadow = const [BoxShadow(color: Color(0x1F398DC5), blurRadius: 12, offset: Offset(0, -3))];
 }
 
 class CommonColors {
