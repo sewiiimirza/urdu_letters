@@ -28,3 +28,8 @@ flutter:
     - assets/onboarding/
     - assets/preview/
     - assets/splash/
+    - assets/urdu_alphabet/
+    - assets/urdu_alphabet_cards/
+    - assets/combined_sounds/
+    - assets/combined_sounds_cards/
+    - assets/supplementary_forms/
