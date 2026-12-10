@@ -32,6 +32,15 @@ class AssetPaths {
   static const String navRewards = 'assets/navigation/rewards.png';
   static const String navProfile = 'assets/navigation/profile.png';
 
+  // Home learning-card illustrations.
+  static const String alifCard = 'assets/urdu_alphabet_cards/alif_card.png';
+  static const String bayCard = 'assets/urdu_alphabet_cards/bay_card.png';
+  static const String payCard = 'assets/urdu_alphabet_cards/pay_card.png';
+  static const String tayCard = 'assets/urdu_alphabet_cards/tay_card.png';
+  static const String pomegranate = 'assets/objects/pomegranate.png';
+  static const String mango = 'assets/objects/mango.png';
+  static const String stackedBooks = 'assets/decorations/stacked_books.png';
+
   // Individual lesson and activity controls.
   static const String back = 'assets/controls/back.png';
   static const String next = 'assets/controls/next.png';
