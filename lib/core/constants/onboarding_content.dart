@@ -1,4 +1,5 @@
 import 'asset_paths.dart';
+import 'app_strings.dart';
 
 class OnboardingPageData {
   const OnboardingPageData({
@@ -17,26 +18,26 @@ class OnboardingPageData {
 abstract final class OnboardingContent {
   static const List<OnboardingPageData> pages = [
     OnboardingPageData(
-      title: 'Learn Letters',
-      urduTitle: 'حروف سیکھیں',
-      description: 'Discover Urdu letters with colorful pictures and fun lessons.',
+      title: AppStrings.learnLetters,
+      urduTitle: AppStrings.learnLettersUrdu,
+      description: AppStrings.learnLettersDescription,
       image: AssetPaths.onboardingLearnLetters,
     ),
     OnboardingPageData(
-      title: 'Listen & Pronounce',
-      urduTitle: 'سنیں اور بولیں',
-      description: 'Listen to every letter and learn how to pronounce it.',
+      title: AppStrings.listenPronounce,
+      urduTitle: AppStrings.listenPronounceUrdu,
+      description: AppStrings.listenPronounceDescription,
       image: AssetPaths.onboardingRewards,
     ),
     OnboardingPageData(
-      title: 'Play & Practice',
-      urduTitle: 'کھیلیں اور مشق کریں',
-      description: 'Practice what you learn with fun activities and games.',
+      title: AppStrings.playPractice,
+      urduTitle: AppStrings.playPracticeUrdu,
+      description: AppStrings.playPracticeDescription,
       image: AssetPaths.onboardingPractice,
     ),
   ];
 
-  static const String skip = 'Skip';
-  static const String next = 'Next';
-  static const String getStarted = 'Get Started';
+  static const String skip = AppStrings.skip;
+  static const String next = AppStrings.next;
+  static const String getStarted = AppStrings.getStarted;
 }
