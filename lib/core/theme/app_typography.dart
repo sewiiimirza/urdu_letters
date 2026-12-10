@@ -56,6 +56,22 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w700,
   );
 
+  static const TextStyle homeHeroTitle = TextStyle(
+    fontFamily: englishFontFamily,
+    color: AppColors.home.heroText,
+    fontSize: 27,
+    fontWeight: FontWeight.w900,
+    shadows: [Shadow(color: Color(0x668A69B8), blurRadius: 5, offset: Offset(0, 3))],
+  );
+
+  static const TextStyle homeHeroSubtitle = TextStyle(
+    fontFamily: englishFontFamily,
+    color: AppColors.home.heroSubtitle,
+    fontSize: 15,
+    fontWeight: FontWeight.w700,
+    shadows: [Shadow(color: Color(0x55FFFFFF), blurRadius: 3, offset: Offset(0, 1))],
+  );
+
   static const TextStyle splashTagline = TextStyle(
     fontFamily: englishFontFamily,
     color: AppColors.splash.tagline,
