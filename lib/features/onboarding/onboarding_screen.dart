@@ -94,6 +94,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ),
                   ),
                 ),
+                Positioned(
+                  left: 0,
+                  bottom: 0,
+                  width: dimensions.foregroundGardenLeftWidth,
+                  height: dimensions.foregroundGardenHeight,
+                  child: IgnorePointer(
+                    child: Image.asset(
+                      'assets/decorations/flower_bush.png',
+                      fit: BoxFit.contain,
+                      alignment: Alignment.bottomLeft,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  bottom: 0,
+                  width: dimensions.foregroundGardenRightWidth,
+                  height: dimensions.foregroundGardenHeight,
+                  child: IgnorePointer(
+                    child: Image.asset(
+                      'assets/decorations/flower_patch.png',
+                      fit: BoxFit.contain,
+                      alignment: Alignment.bottomRight,
+                    ),
+                  ),
+                ),
                 Positioned.fill(
                   bottom: dimensions.pageContentBottomInset,
                   child: OnboardingPageView(
