@@ -44,7 +44,7 @@ class AppButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(dimensions.buttonRadius),
           ),
         ),
-        child: Text(label, style: AppTextStyles.button),
+        child: AppText(label, variant: AppTextVariant.button),
       ),
     );
     return expand ? SizedBox(width: double.infinity, child: button) : button;
