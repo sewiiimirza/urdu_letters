@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../core/constants/asset_paths.dart';
+import '../../core/constants/app_strings.dart';
 import '../../core/widgets/app_background.dart';
 import '../../core/widgets/app_text.dart';
 import '../navigation/navigation_screen.dart';
@@ -25,27 +26,27 @@ class _HomeScreenState extends State<HomeScreen> {
   int _navigationIndex = 0;
   int _learningTypeIndex = 0;
 
-  static const _learningTypes = ['Huroof', 'Harakat', 'Jor Tor', 'Alfaaz'];
+  static const _learningTypes = AppStrings.learningCategories;
   static const List<List<LessonItem>> _lessons = [
     [
-      LessonItem('Alif', 'ا', 'Recognize Alif and learn its sound', AssetPaths.alifCard, 0),
-      LessonItem('Bay', 'ب', 'Listen and practice Bay', AssetPaths.bayCard, 1),
-      LessonItem('Pay', 'پ', 'Recognize and pronounce Pay', AssetPaths.payCard, 2),
-      LessonItem('Tay', 'ت', 'Explore the letter Tay', AssetPaths.tayCard, 3),
+      LessonItem(AppStrings.alif, AppStrings.alifUrdu, AppStrings.recognizeAlif, AssetPaths.alifCard, 0),
+      LessonItem(AppStrings.bay, AppStrings.bayUrdu, AppStrings.practiceBay, AssetPaths.bayCard, 1),
+      LessonItem(AppStrings.pay, AppStrings.payUrdu, AppStrings.recognizePay, AssetPaths.payCard, 2),
+      LessonItem(AppStrings.tay, AppStrings.tayUrdu, AppStrings.exploreTay, AssetPaths.tayCard, 3),
     ],
     [
-      LessonItem('Zabar', 'َ', 'Learn the short “a” sound', AssetPaths.volume, 0),
-      LessonItem('Zer', 'ِ', 'Learn the short “i” sound', AssetPaths.microphone, 1),
-      LessonItem('Pesh', 'ُ', 'Learn the short “u” sound', AssetPaths.play, 2),
+      LessonItem(AppStrings.zabar, AppStrings.zabarUrdu, AppStrings.shortASound, AssetPaths.volume, 0),
+      LessonItem(AppStrings.zer, AppStrings.zerUrdu, AppStrings.shortISound, AssetPaths.microphone, 1),
+      LessonItem(AppStrings.pesh, AppStrings.peshUrdu, AppStrings.shortUSound, AssetPaths.play, 2),
     ],
     [
-      LessonItem('Join letters', 'اب', 'Blend two letters together', AssetPaths.stackedBooks, 2),
-      LessonItem('Build a word', 'بابا', 'Read a word by joining sounds', AssetPaths.childrenReadingTogether, 3),
+      LessonItem(AppStrings.joinLetters, AppStrings.joinedLettersUrdu, AppStrings.blendLetters, AssetPaths.stackedBooks, 2),
+      LessonItem(AppStrings.buildAWord, AppStrings.joinedWordUrdu, AppStrings.readJoinedWord, AssetPaths.childrenReadingTogether, 3),
     ],
     [
-      LessonItem('Anaar', 'انار', 'Read the word with its picture', AssetPaths.pomegranate, 0),
-      LessonItem('Aam', 'آم', 'Listen, read and repeat', AssetPaths.mango, 1),
-      LessonItem('Kitaab', 'کتاب', 'Break a word into letters', AssetPaths.stackedBooks, 2),
+      LessonItem(AppStrings.anaar, AppStrings.anaarUrdu, AppStrings.readWithPicture, AssetPaths.pomegranate, 0),
+      LessonItem(AppStrings.aam, AppStrings.aamUrdu, AppStrings.listenReadRepeat, AssetPaths.mango, 1),
+      LessonItem(AppStrings.kitaab, AppStrings.kitaabUrdu, AppStrings.breakWordIntoLetters, AssetPaths.stackedBooks, 2),
     ],
   ];
 
@@ -78,8 +79,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       SizedBox(height: dimensions.sectionGap),
                       const HomeSectionTitle(
-                        title: 'Let’s Learn!',
-                        subtitle: 'Choose your learning path',
+                        title: AppStrings.letsLearn,
+                        subtitle: AppStrings.chooseLearningPath,
                       ),
                       SizedBox(height: dimensions.itemGap),
                       LearningTypeTabs(
@@ -108,27 +109,27 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       SizedBox(height: dimensions.sectionGap),
                       const HomeSectionTitle(
-                        title: 'Fun Activities',
-                        subtitle: 'Practice through play',
+                        title: AppStrings.funActivities,
+                        subtitle: AppStrings.practiceThroughPlay,
                       ),
                       SizedBox(height: dimensions.itemGap),
                       ActivityTile(
-                        title: 'Listen & Pronounce',
-                        subtitle: 'Tap a letter or word to hear it',
+                        title: AppStrings.listenPronounceActivity,
+                        subtitle: AppStrings.listenPronounceHint,
                         assetPath: AssetPaths.microphone,
                         tint: AppColors.home.activityColors[0],
                         onTap: () => setState(() => _learningTypeIndex = 0),
                       ),
                       ActivityTile(
-                        title: 'Writing Practice',
-                        subtitle: 'Trace letters with your finger',
+                        title: AppStrings.writingPractice,
+                        subtitle: AppStrings.writingPracticeHint,
                         assetPath: AssetPaths.stackedBooks,
                         tint: AppColors.home.activityColors[1],
                         onTap: () => _showNotice('Writing Practice'),
                       ),
                       ActivityTile(
-                        title: 'Learning Games & Quiz',
-                        subtitle: 'Match, arrange and test your skills',
+                        title: AppStrings.learningGames,
+                        subtitle: AppStrings.learningGamesHint,
                         assetPath: AssetPaths.navGames,
                         tint: AppColors.home.activityColors[2],
                         onTap: () => setState(() => _navigationIndex = 2),
@@ -186,11 +187,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: FilledButton.icon(
                     onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Pronunciation audio will be connected in the audio lesson step.'),
+                        content: Text(AppStrings.pronunciationComingSoon),
                       ),
                     ),
                     icon: const Icon(Icons.volume_up_rounded),
-                    label: const Text('Listen'),
+                    label: const Text(AppStrings.listen),
                   ),
                 ),
                 SizedBox(width: AppDimensions.home.itemGap),
@@ -198,7 +199,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: OutlinedButton.icon(
                     onPressed: () => Navigator.pop(context),
                     icon: const Icon(Icons.play_arrow_rounded),
-                    label: const Text('Start lesson'),
+                    label: const Text(AppStrings.startLesson),
                   ),
                 ),
               ],
@@ -211,7 +212,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _showNotice(String feature) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$feature screen is planned as the next learning flow.')),
+      SnackBar(content: Text(AppStrings.writingPracticeComingSoon)),
     );
   }
 }
