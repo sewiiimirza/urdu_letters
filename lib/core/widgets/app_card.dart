@@ -22,10 +22,10 @@ class AppCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: color ?? AppColors.common.white,
+        color: color ?? AppColors.home.cardSurface,
         borderRadius: borderRadius ??
             BorderRadius.circular(AppDimensions.onboarding.cardTopRadius),
-        boxShadow: boxShadow,
+        boxShadow: boxShadow ?? AppColors.home.cardShadow,
       ),
       child: Padding(padding: padding, child: child),
     );
