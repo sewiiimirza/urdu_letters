@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_dimensions.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/asset_paths.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/app_text.dart';
@@ -11,10 +12,10 @@ class AppBottomNavigation extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = [
-    (label: 'Home', asset: AssetPaths.navHome),
-    (label: 'Learn', asset: AssetPaths.navLearn),
-    (label: 'Games', asset: AssetPaths.navGames),
-    (label: 'Progress', asset: AssetPaths.navProfile),
+    (label: AppStrings.navHome, asset: AssetPaths.navHome),
+    (label: AppStrings.navLearn, asset: AssetPaths.navLearn),
+    (label: AppStrings.navGames, asset: AssetPaths.navGames),
+    (label: AppStrings.navProgress, asset: AssetPaths.navProfile),
   ];
 
   @override
