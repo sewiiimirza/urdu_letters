@@ -6,7 +6,7 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/app_text.dart';
 
-class WelcomeCard extends StatelessWidget {
+class HomeWelcomeCard extends StatelessWidget {
   const WelcomeCard({required this.onContinue});
   final VoidCallback onContinue;
 
