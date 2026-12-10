@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/asset_paths.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_dimensions.dart';
+import '../../../core/widgets/app_text.dart';
 
 class SplashBranding extends StatelessWidget {
   const SplashBranding({super.key});
@@ -18,15 +19,10 @@ class SplashBranding extends StatelessWidget {
           width: dimensions.logoWidth,
           height: dimensions.logoHeight,
           fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => Text(
+          errorBuilder: (context, error, stackTrace) => const AppText(
             'Little Learners',
+            variant: AppTextVariant.logoFallback,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: dimensions.logoFallbackFontSize,
-              height: dimensions.logoFallbackLineHeight,
-              fontWeight: FontWeight.w900,
-              color: colors.logoFallback,
-            ),
           ),
         ),
         SizedBox(height: dimensions.brandingPillSpacing),
@@ -46,13 +42,9 @@ class SplashBranding extends StatelessWidget {
               ),
             ],
           ),
-          child: Text(
+          child: const AppText(
             'حروف تہجی',
-            style: TextStyle(
-              color: colors.navy,
-              fontSize: dimensions.urduTitleFontSize,
-              fontWeight: FontWeight.w900,
-            ),
+            variant: AppTextVariant.urduHeading,
           ),
         ),
       ],
