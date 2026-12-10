@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_dimensions.dart';
+import '../../../core/widgets/app_text.dart';
 
 class SplashLoadingIndicator extends StatelessWidget {
   const SplashLoadingIndicator({super.key, required this.progress});
@@ -29,14 +30,7 @@ class SplashLoadingIndicator extends StatelessWidget {
             ),
           ),
           SizedBox(height: dimensions.loadingLabelSpacing),
-          Text(
-            'Loading...',
-            style: TextStyle(
-              color: colors.navy,
-              fontSize: dimensions.loadingLabelFontSize,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          const AppText('Loading...', variant: AppTextVariant.caption),
         ],
       ),
     );
