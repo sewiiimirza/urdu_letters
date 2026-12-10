@@ -46,6 +46,10 @@ class OnboardingDimensions {
   final double descriptionLineHeight = 1.45;
   final double titleDescriptionGap = 10;
   final double illustrationTitleGap = 14;
+  final double cardTopRadius = 42;
+  final double cardSideInset = 12;
+  final double cardHeightFactor = 0.53;
+  final double pageContentBottomInset = 145;
   final double buttonHeight = 54;
   final double buttonRadius = 28;
   final double buttonElevation = 4;
@@ -54,10 +58,12 @@ class OnboardingDimensions {
   final double inactiveDotWidth = 9;
   final double indicatorDotSpacing = 4;
   final double indicatorRadius = 20;
-  final double pageIndicatorGap = 22;
+  final double pageIndicatorGap = 18;
   final double buttonFontSize = 16;
   final double buttonLabelVerticalPadding = 12;
-  final double skipVerticalPadding = 8;
+  final double skipVerticalPadding = 6;
+  final double controlsHorizontalPadding = 28;
+  final double controlsBottomPadding = 8;
   final Duration pageTransitionDuration = Duration(milliseconds: 320);
   final Duration indicatorAnimationDuration = Duration(milliseconds: 220);
 }
@@ -79,4 +85,16 @@ class BackgroundDimensions {
   final double cloudRadius = 40;
   final double cloudShadowBlur = 12;
   final double cloudShadowOffset = 5;
+  final double gardenTreeLeft = -28;
+  final double gardenTreeBottom = 2;
+  final double gardenTreeSize = 178;
+  final double gardenBushLeft = 0;
+  final double gardenBushBottom = 0;
+  final double gardenBushWidth = 142;
+  final double gardenBushHeight = 116;
+  final double gardenPatchRight = -4;
+  final double gardenPatchBottom = 0;
+  final double gardenPatchWidth = 158;
+  final double gardenPatchHeight = 120;
+  final double gardenHillHeight = 66;
 }
