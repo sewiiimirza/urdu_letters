@@ -1,29 +1,79 @@
-/// Shared, named dimensions for feature layouts.
+/// Centralized dimensions, spacing, typography and animation durations.
 abstract final class AppDimensions {
   AppDimensions._();
   static const splash = SplashDimensions();
   static const onboarding = OnboardingDimensions();
+  static const background = BackgroundDimensions();
+}
+
+class BackgroundDimensions {
+  const BackgroundDimensions();
+  final double cloudOneTop = 42;
+  final double cloudOneLeft = -28;
+  final double cloudOneWidth = 116;
+  final double cloudOneHeight = 42;
+  final double cloudTwoTop = 88;
+  final double cloudTwoRight = -22;
+  final double cloudTwoWidth = 104;
+  final double cloudTwoHeight = 38;
+  final double cloudThreeTop = 160;
+  final double cloudThreeLeft = -42;
+  final double cloudThreeWidth = 110;
+  final double cloudThreeHeight = 38;
+  final double cloudRadius = 40;
+  final double cloudShadowBlur = 12;
+  final double cloudShadowOffset = 5;
 }
 
 class SplashDimensions {
   const SplashDimensions();
+  final double brandingTopFactor = 0.025;
+  final double illustrationTopFactor = 0.29;
+  final double illustrationBottomFactor = 0.105;
+  final double bottomInset = 8;
+  final double horizontalInset = 18;
   final double logoWidth = 238;
   final double logoHeight = 150;
-  final double horizontalInset = 18;
-  final double bottomInset = 8;
+  final double logoFallbackFontSize = 48;
+  final double logoFallbackLineHeight = 0.98;
+  final double brandingPillHorizontalPadding = 25;
+  final double brandingPillVerticalPadding = 8;
+  final double brandingPillRadius = 24;
+  final double brandingPillSpacing = 2;
+  final double brandingShadowBlur = 7;
+  final double brandingShadowOffset = 3;
+  final double urduTitleFontSize = 23;
   final double taglineFontSize = 15;
-  final double progressWidth = 150;
-  final double progressHeight = 10;
+  final double taglineLineHeight = 1.15;
+  final double taglineLoadingSpacing = 9;
+  final double loadingWidth = 150;
+  final double loadingHeight = 10;
+  final double loadingRadius = 20;
+  final double loadingLabelSpacing = 7;
+  final double loadingLabelFontSize = 12;
+  final Duration loadingDuration = const Duration(milliseconds: 2600);
 }
 
 class OnboardingDimensions {
   const OnboardingDimensions();
   final double horizontalPadding = 28;
+  final double illustrationFlex = 6;
+  final double footerFlex = 2;
+  final double illustrationHeightFactor = 0.43;
   final double titleFontSize = 27;
   final double descriptionFontSize = 16;
+  final double descriptionLineHeight = 1.45;
+  final double titleDescriptionSpacing = 10;
   final double buttonHeight = 54;
   final double buttonRadius = 28;
+  final double buttonElevation = 4;
+  final double buttonLabelFontSize = 16;
   final double indicatorHeight = 9;
   final double activeIndicatorWidth = 25;
   final double inactiveIndicatorWidth = 9;
+  final double indicatorSpacing = 4;
+  final double indicatorRadius = 20;
+  final double indicatorBottomSpacing = 22;
+  final Duration pageTransitionDuration = const Duration(milliseconds: 320);
+  final Duration indicatorTransitionDuration = const Duration(milliseconds: 220);
 }
