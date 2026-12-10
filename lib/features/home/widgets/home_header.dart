@@ -4,7 +4,7 @@ import '../../../core/constants/asset_paths.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/app_text.dart';
 
-class HomeHeader extends StatelessWidget {
+class HomeHomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final d = AppDimensions.home;
