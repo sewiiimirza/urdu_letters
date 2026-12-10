@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../core/constants/app_strings.dart';
+import '../../core/constants/asset_paths.dart';
 import '../../core/widgets/app_background.dart';
 import '../../core/widgets/app_text.dart';
 import '../../core/services/urdu_tts_service.dart';
@@ -13,6 +14,7 @@ import 'widgets/home_welcome_card.dart';
 import 'widgets/learning_type_tabs.dart';
 import 'widgets/lesson_card.dart';
 import 'widgets/progress_card.dart';
+import 'models/lesson_item.dart';
 import '../../core/constants/home_content.dart';
 
 // Home screen: compose reusable home widgets and delegate lesson speech to the TTS service.
