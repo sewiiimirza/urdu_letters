@@ -65,7 +65,7 @@ class HomeColors {
   final Color navSurface = const Color(0xF2F8FCFF);
   final Color selectedNav = const Color(0xFF8128D5);
   final List<Color> activityColors = const [Color(0xFFE8F5FF), Color(0xFFEAF8E9), Color(0xFFF4E9FF)];
-  final List<BoxShadow> cardShadow = const [BoxShadow(color: Color(0x26398DC5), blurRadius: 14, offset: Offset(0, 5))];
+  final List<BoxShadow> cardShadow = const [BoxShadow(color: Color(0x33398DC5), blurRadius: 18, offset: Offset(0, 7))];
   final List<BoxShadow> navShadow = const [BoxShadow(color: Color(0x1F398DC5), blurRadius: 12, offset: Offset(0, -3))];
 }
 
