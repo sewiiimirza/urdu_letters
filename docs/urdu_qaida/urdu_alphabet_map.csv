@@ -1,0 +1,40 @@
+No.,Letter,Letter name (Urdu),Example word (Urdu),Meaning,Image asset,Teaching note
+1,ا,الف,انار,pomegranate,assets/urdu_alphabet/alif.png,ابتدائی حرف
+2,ب,بے,بکری,goat,assets/urdu_alphabet/bay.png,ابتدائی حرف
+3,پ,پے,پتنگ,kite,assets/urdu_alphabet/pay.png,ابتدائی حرف
+4,ت,تے,تتلی,butterfly,assets/urdu_alphabet/tay.png,ابتدائی حرف
+5,ٹ,ٹے,ٹماٹر,tomato,assets/urdu_alphabet/ttay.png,ابتدائی حرف
+6,ث,ثے,ثمر,fruit bowl,assets/urdu_alphabet/say.png,ابتدائی حرف؛ تعلیمی مثال
+7,ج,جیم,جگ,pitcher,assets/urdu_alphabet/jeem.png,ابتدائی حرف
+8,چ,چے,چڑیا,sparrow,assets/urdu_alphabet/chay.png,ابتدائی حرف
+9,ح,بڑی ح,حلوہ,halwa,assets/urdu_alphabet/haa_bari.png,ح الگ حرف ہے؛ اسے چھوٹی ہ یا دو چشمی ھ نہ سمجھیں
+10,خ,خے,خرگوش,rabbit,assets/urdu_alphabet/khay.png,ابتدائی حرف
+11,د,دال,دوات,ink pot,assets/urdu_alphabet/daal.png,ابتدائی حرف
+12,ڈ,ڈال,ڈھول,drum,assets/urdu_alphabet/ddaal.png,لفظ میں ڈھ کی مرکب آواز بھی ہے
+13,ذ,ذال,ذرت,maize,assets/urdu_alphabet/zaal.png,لفظ ذرت فارسی الاصل تعلیمی مثال
+14,ر,رے,رسی,rope,assets/urdu_alphabet/ray.png,ابتدائی حرف
+15,ڑ,ڑے,گاڑی,vehicle / cart,assets/urdu_alphabet/rray.png,ڑ عموماً لفظ کے شروع میں نہیں آتا؛ یہاں لفظ کے درمیان ہے
+16,ز,زے,زیور,jewellery,assets/urdu_alphabet/zay.png,ز اور ژ الگ حروف ہیں
+17,ژ,ژے,ژالہ,hail,assets/urdu_alphabet/zhe.png,ژ کی مثال ژالہ ہے؛ ز سے مختلف حرف
+18,س,سین,سیب,apple,assets/urdu_alphabet/seen.png,ابتدائی حرف
+19,ش,شین,شیر,lion,assets/urdu_alphabet/sheen.png,ابتدائی حرف
+20,ص,صاد,صابن,soap,assets/urdu_alphabet/saad.png,ابتدائی حرف
+21,ض,ضاد,ضعیف,elderly person,assets/urdu_alphabet/zwaad.png,یہاں چارٹ کی مثال ضعیف رکھی گئی ہے؛ ضفدع نہیں
+22,ط,طوئے,طوطا,parrot,assets/urdu_alphabet/toay.png,ابتدائی حرف
+23,ظ,ظوئے,ظروف,vessels,assets/urdu_alphabet/zoay.png,ظرف/ظروف برتنوں کے لیے درست مثال
+24,ع,عین,عینک,glasses,assets/urdu_alphabet/ain.png,ابتدائی حرف
+25,غ,غین,غبارہ,balloon,assets/urdu_alphabet/ghain.png,غبارہ؛ غم نہیں
+26,ف,فے,فوارہ,fountain,assets/urdu_alphabet/fay.png,فوارہ؛ پھل نہیں
+27,ق,قاف,قینچی,scissors,assets/urdu_alphabet/qaaf.png,چارٹ کے مطابق قینچی؛ قلم نہیں
+28,ک,کاف,کبوتر,pigeon,assets/urdu_alphabet/kaaf.png,چارٹ کے مطابق کبوتر؛ کتاب نہیں
+29,گ,گاف,گلاب,rose,assets/urdu_alphabet/gaaf.png,ابتدائی حرف
+30,ل,لام,لیموں,lemon,assets/urdu_alphabet/laam.png,ابتدائی حرف
+31,م,میم,مچھلی,fish,assets/urdu_alphabet/meem.png,ابتدائی حرف
+32,ن,نون,نارنگی,orange,assets/urdu_alphabet/noon.png,چارٹ کی مثال نارنگی
+33,ں,نونِ غنہ,کنواں,well,assets/urdu_alphabet/noon_ghunna.png,نونِ غنہ لفظ کے آخر میں آتا ہے؛ کنواں مستند مثال
+34,و,واو,وقت,time / watch,assets/urdu_alphabet/wao.png,ابتدائی حرف
+35,ہ,چھوٹی ہ,ہاتھی,elephant,assets/urdu_alphabet/choti_haa.png,چھوٹی ہ الگ حرف ہے
+36,ھ,دو چشمی ھ,بھالو,bear,assets/urdu_alphabet/do_chashmi_haa.png,ھ اکیلا لفظ کے شروع میں نہیں آتا؛ بھ میں ب کے بعد آتا ہے
+37,ء,ہمزہ,دائرہ,circle / ring,assets/urdu_alphabet/hamza.png,ہمزہ الگ علامت/حرف ہے؛ دائرہ میں ہمزہ کی شکل آتی ہے
+38,ی,چھوٹی یے,یخ,ice,assets/urdu_alphabet/choti_ye.png,یائے معروف؛ چھوٹی یے
+39,ے,بڑی یے,کیلے,bananas,assets/urdu_alphabet/bari_ye.png,یائے مجہول؛ بڑی یے لفظ کے آخر میں آتی ہے
