@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../theme/app_text_styles.dart';
+import '../theme/app_typography.dart';
 
 enum AppTextVariant { logoFallback, heading, urduHeading, body, button, caption, splashTagline }
 
@@ -22,13 +22,13 @@ class AppText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final baseStyle = switch (variant) {
-      AppTextVariant.logoFallback => AppTextStyles.logoFallback,
-      AppTextVariant.heading => AppTextStyles.heading,
-      AppTextVariant.urduHeading => AppTextStyles.urduHeading,
-      AppTextVariant.body => AppTextStyles.body,
-      AppTextVariant.button => AppTextStyles.button,
-      AppTextVariant.caption => AppTextStyles.caption,
-      AppTextVariant.splashTagline => AppTextStyles.splashTagline,
+      AppTextVariant.logoFallback => AppTypography.logoFallback,
+      AppTextVariant.heading => AppTypography.heading,
+      AppTextVariant.urduHeading => AppTypography.urduHeading,
+      AppTextVariant.body => AppTypography.body,
+      AppTextVariant.button => AppTypography.button,
+      AppTextVariant.caption => AppTypography.caption,
+      AppTextVariant.splashTagline => AppTypography.splashTagline,
     };
 
     return Text(
