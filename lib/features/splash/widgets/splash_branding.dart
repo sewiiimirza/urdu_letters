@@ -26,24 +26,24 @@ class SplashBranding extends StatelessWidget {
               fontSize: dimensions.logoFallbackFontSize,
               height: dimensions.logoFallbackLineHeight,
               fontWeight: FontWeight.w900,
-              color: colors.logoFallback,
+              color: colors.navy,
             ),
           ),
         ),
-        const SizedBox(height: 2),
+        SizedBox(height: dimensions.brandingGap),
         Container(
           padding: EdgeInsets.symmetric(
-            horizontal: dimensions.brandingPillHorizontalPadding,
-            vertical: dimensions.brandingPillVerticalPadding,
+            horizontal: dimensions.qaidaHorizontalPadding,
+            vertical: dimensions.qaidaVerticalPadding,
           ),
           decoration: BoxDecoration(
-            color: colors.brandingPill,
-            borderRadius: BorderRadius.circular(dimensions.brandingPillRadius),
+            color: colors.qaidaBadge,
+            borderRadius: BorderRadius.circular(dimensions.qaidaRadius),
             boxShadow: [
               BoxShadow(
-                color: colors.shadow,
-                blurRadius: dimensions.brandingShadowBlur,
-                offset: Offset(0, dimensions.brandingShadowOffset),
+                color: colors.logoShadow,
+                blurRadius: dimensions.logoShadowBlur,
+                offset: Offset(0, dimensions.logoShadowOffset),
               ),
             ],
           ),
@@ -51,7 +51,7 @@ class SplashBranding extends StatelessWidget {
             'حروف تہجی',
             style: TextStyle(
               color: colors.navy,
-              fontSize: dimensions.urduTitleFontSize,
+              fontSize: dimensions.qaidaFontSize,
               fontWeight: FontWeight.w900,
             ),
           ),
