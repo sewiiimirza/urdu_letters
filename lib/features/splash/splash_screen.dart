@@ -8,7 +8,6 @@ import 'widgets/splash_loading_indicator.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
-
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
@@ -36,66 +35,63 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     final dimensions = AppDimensions.splash;
     final colors = AppColors.splash;
-
     return Scaffold(
       body: SafeArea(
         child: LayoutBuilder(
-          builder: (context, constraints) {
-            return AppBackground(
-              child: Stack(
-                children: [
-                  Positioned(
-                    top: constraints.maxHeight * dimensions.brandingTopFactor,
-                    left: 0,
-                    right: 0,
-                    child: const Center(child: SplashBranding()),
-                  ),
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    top: constraints.maxHeight * dimensions.illustrationTopFactor,
-                    bottom: constraints.maxHeight * dimensions.illustrationBottomFactor,
-                    child: Image.asset(
-                      AssetPaths.splashIllustration,
+          builder: (context, constraints) => AppBackground(
+            child: Stack(
+              children: [
+                Positioned(
+                  top: constraints.maxHeight * dimensions.brandingTopFactor,
+                  left: 0,
+                  right: 0,
+                  child: const Center(child: SplashBranding()),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: constraints.maxHeight * dimensions.illustrationTopFactor,
+                  bottom: constraints.maxHeight * dimensions.illustrationBottomFactor,
+                  child: Image.asset(
+                    AssetPaths.splashIllustration,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.bottomCenter,
+                    errorBuilder: (context, error, stackTrace) => Image.asset(
+                      AssetPaths.childrenReadingTogether,
                       fit: BoxFit.contain,
-                      alignment: Alignment.bottomCenter,
-                      errorBuilder: (context, error, stackTrace) => Image.asset(
-                        AssetPaths.childrenReadingTogether,
-                        fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: dimensions.horizontalInset,
+                  right: dimensions.horizontalInset,
+                  bottom: dimensions.bottomInset,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Learn Urdu Alphabet\nin a Fun Way!',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: colors.tagline,
+                          fontSize: dimensions.taglineFontSize,
+                          height: dimensions.taglineLineHeight,
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
-                    ),
-                  ),
-                  Positioned(
-                    left: dimensions.horizontalInset,
-                    right: dimensions.horizontalInset,
-                    bottom: dimensions.bottomInset,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          'Learn Urdu Alphabet\\nin a Fun Way!',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: colors.tagline,
-                            fontSize: dimensions.taglineFontSize,
-                            height: dimensions.taglineLineHeight,
-                            fontWeight: FontWeight.w900,
-                          ),
+                      SizedBox(height: dimensions.taglineLoadingSpacing),
+                      SplashLoadingIndicator(
+                        progress: CurvedAnimation(
+                          parent: _loadingController,
+                          curve: Curves.easeInOut,
                         ),
-                        SizedBox(height: dimensions.taglineLoadingSpacing),
-                        SplashLoadingIndicator(
-                          progress: CurvedAnimation(
-                            parent: _loadingController,
-                            curve: Curves.easeInOut,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            );
-          },
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
