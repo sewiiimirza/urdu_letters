@@ -1,7 +1,14 @@
+import 'package:flutter/material.dart';
 import '../../../core/widgets/app_text.dart';
 
-class HomeHomeSectionTitle extends StatelessWidget {
-  const HomeSectionTitle({required this.title, required this.subtitle});
+// Reusable section heading used by the Home screen.
+class HomeSectionTitle extends StatelessWidget {
+  const HomeSectionTitle({
+    super.key,
+    required this.title,
+    required this.subtitle,
+  });
+
   final String title;
   final String subtitle;
 
