@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import '../../core/constants/asset_paths.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
+import '../../core/routes/app_routes.dart';
 import '../../core/widgets/app_background.dart';
 import 'widgets/splash_branding.dart';
 import 'widgets/splash_loading_indicator.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
@@ -22,7 +24,15 @@ class _SplashScreenState extends State<SplashScreen>
     _loadingController = AnimationController(
       vsync: this,
       duration: AppDimensions.splash.loadingDuration,
-    )..forward();
+    )..addStatusListener(_handleLoadingStatus);
+
+    _loadingController.forward();
+  }
+
+  void _handleLoadingStatus(AnimationStatus status) {
+    if (status == AnimationStatus.completed && mounted) {
+      Navigator.of(context).pushReplacementNamed(AppRoutes.onboarding);
+    }
   }
 
   @override
@@ -35,6 +45,7 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     final dimensions = AppDimensions.splash;
     final colors = AppColors.splash;
+
     return Scaffold(
       body: SafeArea(
         child: LayoutBuilder(
