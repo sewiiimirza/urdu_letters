@@ -121,7 +121,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                 ),
                 Positioned.fill(
-                  bottom: dimensions.pageContentBottomInset,
                   child: OnboardingPageView(
                     pageController: _pageController,
                     onPageChanged: _provider.setPage,
