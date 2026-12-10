@@ -24,59 +24,62 @@ class OnboardingPageView extends StatelessWidget {
       onPageChanged: onPageChanged,
       itemBuilder: (context, index) {
         final page = OnboardingContent.pages[index];
-        return Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: dimensions.horizontalPadding,
-          ),
-          child: Column(
-            children: [
-              Expanded(
-                flex: 6,
-                child: FractionallySizedBox(
-                  heightFactor: dimensions.illustrationHeightFactor,
-                  child: Image.asset(
-                    page.image,
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) =>
-                        const SizedBox.shrink(),
+        return Stack(
+          children: [
+            Positioned(
+              top: dimensions.illustrationTopInset,
+              left: dimensions.illustrationSideInset,
+              right: dimensions.illustrationSideInset,
+              height: MediaQuery.sizeOf(context).height * dimensions.illustrationScreenFactor,
+              child: Image.asset(
+                page.image,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) =>
+                    const SizedBox.shrink(),
+              ),
+            ),
+            Positioned(
+              left: dimensions.horizontalPadding,
+              right: dimensions.horizontalPadding,
+              bottom: dimensions.cardTextBottomInset,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    page.urduTitle,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.rtl,
+                    style: TextStyle(
+                      color: colors.title,
+                      fontSize: dimensions.urduTitleFontSize,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
-                ),
+                  SizedBox(height: dimensions.urduTitleEnglishGap),
+                  Text(
+                    page.title,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: colors.title,
+                      fontSize: dimensions.titleFontSize,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  SizedBox(height: dimensions.titleDescriptionGap),
+                  Text(
+                    page.description,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: colors.description,
+                      fontSize: dimensions.descriptionFontSize,
+                      height: dimensions.descriptionLineHeight,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(height: dimensions.illustrationTitleGap),
-              Text(
-                page.urduTitle,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.rtl,
-                style: TextStyle(
-                  color: colors.title,
-                  fontSize: dimensions.urduTitleFontSize,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              SizedBox(height: dimensions.urduTitleEnglishGap),
-              Text(
-                page.title,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: colors.title,
-                  fontSize: dimensions.titleFontSize,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              SizedBox(height: dimensions.titleDescriptionGap),
-              Text(
-                page.description,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: colors.description,
-                  fontSize: dimensions.descriptionFontSize,
-                  height: dimensions.descriptionLineHeight,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const Spacer(flex: 2),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );
