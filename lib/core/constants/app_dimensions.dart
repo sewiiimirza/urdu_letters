@@ -132,7 +132,16 @@ class HomeDimensions {
   final double settingsButtonSize = 44;
   final double settingsIconSize = 23;
   final double lessonIllustrationSize = 76;
-  final double lessonCardElevation = 8;
+  final double lessonCardElevation = 12;
+  final double navOuterMargin = 12;
+  final double navBottomMargin = 10;
+  final double navElevation = 18;
+  final double navHorizontalPadding = 10;
+  final double navInnerBottomPadding = 12;
+  final double navItemRadius = 20;
+  final double navItemVerticalPadding = 8;
+  final double navLabelGap = 2;
+  final Duration navAnimationDuration = Duration(milliseconds: 260);
   final double heroGardenHeight = 36;
   final double heroCharacterSize = 138;
   final double heroFlowerSize = 54;
