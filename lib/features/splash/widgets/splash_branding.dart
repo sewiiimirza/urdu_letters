@@ -10,7 +10,6 @@ class SplashBranding extends StatelessWidget {
   Widget build(BuildContext context) {
     final dimensions = AppDimensions.splash;
     final colors = AppColors.splash;
-
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -26,24 +25,24 @@ class SplashBranding extends StatelessWidget {
               fontSize: dimensions.logoFallbackFontSize,
               height: dimensions.logoFallbackLineHeight,
               fontWeight: FontWeight.w900,
-              color: colors.navy,
+              color: colors.logoFallback,
             ),
           ),
         ),
-        SizedBox(height: dimensions.brandingGap),
+        SizedBox(height: dimensions.brandingPillSpacing),
         Container(
           padding: EdgeInsets.symmetric(
-            horizontal: dimensions.qaidaHorizontalPadding,
-            vertical: dimensions.qaidaVerticalPadding,
+            horizontal: dimensions.brandingPillHorizontalPadding,
+            vertical: dimensions.brandingPillVerticalPadding,
           ),
           decoration: BoxDecoration(
-            color: colors.qaidaBadge,
-            borderRadius: BorderRadius.circular(dimensions.qaidaRadius),
+            color: colors.brandingPill,
+            borderRadius: BorderRadius.circular(dimensions.brandingPillRadius),
             boxShadow: [
               BoxShadow(
-                color: colors.logoShadow,
-                blurRadius: dimensions.logoShadowBlur,
-                offset: Offset(0, dimensions.logoShadowOffset),
+                color: colors.shadow,
+                blurRadius: dimensions.brandingShadowBlur,
+                offset: Offset(0, dimensions.brandingShadowOffset),
               ),
             ],
           ),
@@ -51,7 +50,7 @@ class SplashBranding extends StatelessWidget {
             'حروف تہجی',
             style: TextStyle(
               color: colors.navy,
-              fontSize: dimensions.qaidaFontSize,
+              fontSize: dimensions.urduTitleFontSize,
               fontWeight: FontWeight.w900,
             ),
           ),
