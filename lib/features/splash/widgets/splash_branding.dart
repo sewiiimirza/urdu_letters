@@ -1,50 +1,57 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/asset_paths.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_dimensions.dart';
 
 class SplashBranding extends StatelessWidget {
   const SplashBranding({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final dimensions = AppDimensions.splash;
+    final colors = AppColors.splash;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Image.asset(
           AssetPaths.logo,
-          width: 238,
-          height: 150,
+          width: dimensions.logoWidth,
+          height: dimensions.logoHeight,
           fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => const Text(
+          errorBuilder: (_, __, ___) => Text(
             'Little Learners',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize:  fortyEight,
-              height: 0.98,
+              fontSize: dimensions.logoFallbackFontSize,
+              height: dimensions.logoFallbackLineHeight,
               fontWeight: FontWeight.w900,
-              color: AppColors.navy,
+              color: colors.logoFallback,
             ),
           ),
         ),
         const SizedBox(height: 2),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 8),
+          padding: EdgeInsets.symmetric(
+            horizontal: dimensions.brandingPillHorizontalPadding,
+            vertical: dimensions.brandingPillVerticalPadding,
+          ),
           decoration: BoxDecoration(
-            color: AppColors.yellow,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: const [
+            color: colors.brandingPill,
+            borderRadius: BorderRadius.circular(dimensions.brandingPillRadius),
+            boxShadow: [
               BoxShadow(
-                color: Color(0x334B2A85),
-                blurRadius: 7,
-                offset: Offset(0, 3),
+                color: colors.shadow,
+                blurRadius: dimensions.brandingShadowBlur,
+                offset: Offset(0, dimensions.brandingShadowOffset),
               ),
             ],
           ),
-          child: const Text(
+          child: Text(
             'حروف تہجی',
             style: TextStyle(
-              color: AppColors.navy,
-              fontSize: 23,
+              color: colors.navy,
+              fontSize: dimensions.urduTitleFontSize,
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -53,5 +60,3 @@ class SplashBranding extends StatelessWidget {
     );
   }
 }
-
-const double fortyEight = 48;
