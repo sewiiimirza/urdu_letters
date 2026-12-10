@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
-import '../../core/constants/asset_paths.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/widgets/app_background.dart';
 import '../../core/widgets/app_text.dart';
 import '../../core/services/urdu_tts_service.dart';
 import '../navigation/navigation_screen.dart';
-import 'models/lesson_item.dart';
 import 'widgets/activity_tile.dart';
 import 'widgets/home_header.dart';
 import 'widgets/home_section_title.dart';
@@ -15,6 +13,7 @@ import 'widgets/home_welcome_card.dart';
 import 'widgets/learning_type_tabs.dart';
 import 'widgets/lesson_card.dart';
 import 'widgets/progress_card.dart';
+import '../../core/constants/home_content.dart';
 
 // Home screen: compose reusable home widgets and delegate lesson speech to the TTS service.
 class HomeScreen extends StatefulWidget {
@@ -28,29 +27,8 @@ class _HomeScreenState extends State<HomeScreen> {
   int _navigationIndex = 0;
   int _learningTypeIndex = 0;
 
-  static const _learningTypes = AppStrings.learningCategories;
-  static const List<List<LessonItem>> _lessons = [
-    [
-      LessonItem(AppStrings.alif, AppStrings.alifUrdu, AppStrings.recognizeAlif, AssetPaths.alifCard, 0),
-      LessonItem(AppStrings.bay, AppStrings.bayUrdu, AppStrings.practiceBay, AssetPaths.bayCard, 1),
-      LessonItem(AppStrings.pay, AppStrings.payUrdu, AppStrings.recognizePay, AssetPaths.payCard, 2),
-      LessonItem(AppStrings.tay, AppStrings.tayUrdu, AppStrings.exploreTay, AssetPaths.tayCard, 3),
-    ],
-    [
-      LessonItem(AppStrings.zabar, AppStrings.zabarUrdu, AppStrings.shortASound, AssetPaths.volume, 0),
-      LessonItem(AppStrings.zer, AppStrings.zerUrdu, AppStrings.shortISound, AssetPaths.microphone, 1),
-      LessonItem(AppStrings.pesh, AppStrings.peshUrdu, AppStrings.shortUSound, AssetPaths.play, 2),
-    ],
-    [
-      LessonItem(AppStrings.joinLetters, AppStrings.joinedLettersUrdu, AppStrings.blendLetters, AssetPaths.stackedBooks, 2),
-      LessonItem(AppStrings.buildAWord, AppStrings.joinedWordUrdu, AppStrings.readJoinedWord, AssetPaths.childrenReadingTogether, 3),
-    ],
-    [
-      LessonItem(AppStrings.anaar, AppStrings.anaarUrdu, AppStrings.readWithPicture, AssetPaths.pomegranate, 0),
-      LessonItem(AppStrings.aam, AppStrings.aamUrdu, AppStrings.listenReadRepeat, AssetPaths.mango, 1),
-      LessonItem(AppStrings.kitaab, AppStrings.kitaabUrdu, AppStrings.breakWordIntoLetters, AssetPaths.stackedBooks, 2),
-    ],
-  ];
+  static const _learningTypes = HomeContent.learningCategories;
+
 
   @override
   Widget build(BuildContext context) {
@@ -94,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       GridView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        itemCount: _lessons[_learningTypeIndex].length,
+                        itemCount: HomeContent.lessonsByCategory[_learningTypeIndex].length,
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           crossAxisSpacing: dimensions.itemGap,
@@ -102,7 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           mainAxisExtent: dimensions.lessonCardHeight,
                         ),
                         itemBuilder: (context, index) {
-                          final lesson = _lessons[_learningTypeIndex][index];
+                          final lesson = HomeContent.lessonsByCategory[_learningTypeIndex][index];
                           return LessonCard(
                             lesson: lesson,
                             onTap: () => _openLesson(lesson),
