@@ -1,0 +1,21 @@
+import 'package:flutter/material.dart';
+import 'core/routes/app_routes.dart';
+import 'core/theme/app_theme.dart';
+import 'features/splash/splash_screen.dart';
+
+class LittleLearnersApp extends StatelessWidget {
+  const LittleLearnersApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Little Learners',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      initialRoute: AppRoutes.splash,
+      routes: {
+        AppRoutes.splash: (_) => const SplashScreen(),
+      },
+    );
+  }
+}
