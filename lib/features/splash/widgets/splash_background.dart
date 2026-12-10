@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/widgets/app_background.dart';
 
-/// Backwards-compatible feature wrapper around the shared app background.
+/// Splash uses the shared app background so every entry screen stays consistent.
 class SplashBackground extends StatelessWidget {
   const SplashBackground({super.key, required this.child});
 
