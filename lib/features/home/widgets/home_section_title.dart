@@ -1,7 +1,7 @@
 import '../../../core/widgets/app_text.dart';
 
-class HomeSectionTitle extends StatelessWidget {
-  const SectionTitle({required this.title, required this.subtitle});
+class HomeHomeSectionTitle extends StatelessWidget {
+  const HomeSectionTitle({required this.title, required this.subtitle});
   final String title;
   final String subtitle;
 
