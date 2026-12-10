@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_dimensions.dart';
-import '../theme/app_text_styles.dart';
+import 'app_text.dart';
 
 class AppButton extends StatelessWidget {
   const AppButton({
@@ -27,7 +27,7 @@ class AppButton extends StatelessWidget {
           foregroundColor: AppColors.onboarding.skipText,
           padding: EdgeInsets.symmetric(vertical: dimensions.skipVerticalPadding),
         ),
-        child: Text(label, style: AppTextStyles.button),
+        child: AppText(label, variant: AppTextVariant.button),
       );
     }
 
