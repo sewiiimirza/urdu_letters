@@ -9,8 +9,8 @@ class SplashLoadingIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dimensions = AppDimensions.splash;
     final colors = AppColors.splash;
+    final dimensions = AppDimensions.splash;
 
     return AnimatedBuilder(
       animation: progress,
@@ -31,7 +31,7 @@ class SplashLoadingIndicator extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: dimensions.loadingLabelSpacing),
+            SizedBox(height: dimensions.loadingLabelGap),
             Text(
               'Loading...',
               style: TextStyle(
