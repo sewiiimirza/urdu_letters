@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_dimensions.dart';
 import '../../../core/constants/onboarding_content.dart';
+import '../../../core/widgets/app_text.dart';
 
 class OnboardingPageView extends StatelessWidget {
   const OnboardingPageView({
@@ -16,8 +16,6 @@ class OnboardingPageView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dimensions = AppDimensions.onboarding;
-    final colors = AppColors.onboarding;
-
     return PageView.builder(
       controller: pageController,
       itemCount: OnboardingContent.pages.length,
@@ -30,7 +28,8 @@ class OnboardingPageView extends StatelessWidget {
               top: dimensions.illustrationTopInset,
               left: dimensions.illustrationSideInset,
               right: dimensions.illustrationSideInset,
-              height: MediaQuery.sizeOf(context).height * dimensions.illustrationScreenFactor,
+              height: MediaQuery.sizeOf(context).height *
+                  dimensions.illustrationScreenFactor,
               child: Image.asset(
                 page.image,
                 fit: BoxFit.contain,
@@ -45,36 +44,23 @@ class OnboardingPageView extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
+                  AppText(
                     page.urduTitle,
+                    variant: AppTextVariant.urduHeading,
                     textAlign: TextAlign.center,
                     textDirection: TextDirection.rtl,
-                    style: TextStyle(
-                      color: colors.title,
-                      fontSize: dimensions.urduTitleFontSize,
-                      fontWeight: FontWeight.w800,
-                    ),
                   ),
                   SizedBox(height: dimensions.urduTitleEnglishGap),
-                  Text(
+                  AppText(
                     page.title,
+                    variant: AppTextVariant.heading,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: colors.title,
-                      fontSize: dimensions.titleFontSize,
-                      fontWeight: FontWeight.w900,
-                    ),
                   ),
                   SizedBox(height: dimensions.titleDescriptionGap),
-                  Text(
+                  AppText(
                     page.description,
+                    variant: AppTextVariant.body,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: colors.description,
-                      fontSize: dimensions.descriptionFontSize,
-                      height: dimensions.descriptionLineHeight,
-                      fontWeight: FontWeight.w600,
-                    ),
                   ),
                 ],
               ),
