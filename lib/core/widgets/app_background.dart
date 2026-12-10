@@ -29,19 +29,18 @@ class AppBackground extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Positioned(
-            top: dimensions.cloudOneTop,
-            left: dimensions.cloudOneLeft,
-            child: _Cloud(width: dimensions.cloudOneWidth, height: dimensions.cloudOneHeight),
+            top: dimensions.topCloudsTop,
+            left: dimensions.topCloudsLeft,
+            width: dimensions.topCloudsWidth,
+            height: dimensions.topCloudsHeight,
+            child: Image.asset(AssetPaths.clouds, fit: BoxFit.contain),
           ),
           Positioned(
-            top: dimensions.cloudTwoTop,
-            right: dimensions.cloudTwoRight,
-            child: _Cloud(width: dimensions.cloudTwoWidth, height: dimensions.cloudTwoHeight),
-          ),
-          Positioned(
-            top: dimensions.cloudThreeTop,
-            left: dimensions.cloudThreeLeft,
-            child: _Cloud(width: dimensions.cloudThreeWidth, height: dimensions.cloudThreeHeight),
+            top: dimensions.topTreeTop,
+            right: dimensions.topTreeRight,
+            width: dimensions.topTreeSize,
+            height: dimensions.topTreeSize,
+            child: Image.asset(AssetPaths.tree, fit: BoxFit.contain),
           ),
           if (showGardenDecorations) ...[
             Positioned(
