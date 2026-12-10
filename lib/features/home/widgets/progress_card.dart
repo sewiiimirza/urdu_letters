@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_dimensions.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_text.dart';
 
@@ -25,11 +26,11 @@ class ProgressCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Expanded(child: AppText('My Progress', variant: AppTextVariant.heading)),
-              TextButton(onPressed: onTap, child: const Text('View all')),
+              const Expanded(child: AppText(AppStrings.myProgress, variant: AppTextVariant.heading)),
+              TextButton(onPressed: onTap, child: const Text(AppStrings.viewAll)),
             ],
           ),
-          const AppText('Letters learned  •  12 / 39'),
+          const AppText(AppStrings.lettersLearned),
           SizedBox(height: d.smallGap),
           ClipRRect(
             borderRadius: BorderRadius.circular(d.progressRadius),
