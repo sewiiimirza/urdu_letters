@@ -51,6 +51,8 @@ class OnboardingDimensions {
   final double titleDescriptionGap = 10;
   final double illustrationTitleGap = 14;
   final double cardTopRadius = 42;
+  final double cardShadowBlur = 16;
+  final double cardShadowOffsetY = -3;
   final double foregroundGardenLeftWidth = 104;
   final double foregroundGardenRightWidth = 116;
   final double foregroundGardenHeight = 94;
