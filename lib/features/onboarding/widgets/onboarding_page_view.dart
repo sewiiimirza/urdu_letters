@@ -44,6 +44,17 @@ class OnboardingPageView extends StatelessWidget {
               ),
               SizedBox(height: dimensions.illustrationTitleGap),
               Text(
+                page.urduTitle,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.rtl,
+                style: TextStyle(
+                  color: colors.title,
+                  fontSize: dimensions.urduTitleFontSize,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              SizedBox(height: dimensions.urduTitleEnglishGap),
+              Text(
                 page.title,
                 textAlign: TextAlign.center,
                 style: TextStyle(
