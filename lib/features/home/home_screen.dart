@@ -233,7 +233,12 @@ class _WelcomeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final d = AppDimensions.home;
-    return AppCard(
+    return Material(
+      color: AppColors.home.bannerSurface,
+      elevation: d.heroElevation,
+      shadowColor: AppColors.home.cardShadowColor,
+      borderRadius: BorderRadius.circular(d.bannerRadius),
+      child: AppCard(
       color: AppColors.home.bannerSurface,
       borderRadius: BorderRadius.circular(d.bannerRadius),
       boxShadow: AppColors.home.cardShadow,
@@ -241,6 +246,11 @@ class _WelcomeCard extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
+          Positioned(
+            left: -d.cardPadding,
+            bottom: -d.cardPadding,
+            child: AppIcon(assetPath: AssetPaths.flowerBush, size: d.heroGardenHeight * 2.8),
+          ),
           Positioned(
             right: -d.cardPadding,
             bottom: -d.cardPadding,
@@ -276,6 +286,7 @@ class _WelcomeCard extends StatelessWidget {
         ],
       ),
         ],
+      ),
       ),
     );
   }
@@ -432,7 +443,11 @@ class _ActivityTile extends StatelessWidget {
     final d = AppDimensions.home;
     return Padding(
       padding: EdgeInsets.only(bottom: d.itemGap),
-      child: AppCard(
+      child: Material(
+        elevation: d.activityElevation,
+        shadowColor: AppColors.home.cardShadowColor,
+        borderRadius: BorderRadius.circular(d.cardRadius),
+        child: AppCard(
         color: tint,
         borderRadius: BorderRadius.circular(d.cardRadius),
         boxShadow: AppColors.home.cardShadow,
@@ -442,6 +457,7 @@ class _ActivityTile extends StatelessWidget {
           title: AppText(title, variant: AppTextVariant.heading),
           subtitle: AppText(subtitle),
           trailing: Icon(Icons.chevron_right_rounded, color: AppColors.home.icon),
+        ),
         ),
       ),
     );
@@ -455,7 +471,11 @@ class _ProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final d = AppDimensions.home;
-    return AppCard(
+    return Material(
+      elevation: d.activityElevation,
+      shadowColor: AppColors.home.cardShadowColor,
+      borderRadius: BorderRadius.circular(d.cardRadius),
+      child: AppCard(
       color: AppColors.home.progressSurface,
       borderRadius: BorderRadius.circular(d.cardRadius),
       boxShadow: AppColors.home.cardShadow,
@@ -481,6 +501,7 @@ class _ProgressCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }
