@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/asset_paths.dart';
 import '../../core/constants/app_colors.dart';
-import 'widgets/splash_background.dart';
+import '../../core/constants/app_dimensions.dart';
+import '../../core/widgets/app_background.dart';
 import 'widgets/splash_branding.dart';
 import 'widgets/splash_loading_indicator.dart';
 
@@ -21,7 +22,7 @@ class _SplashScreenState extends State<SplashScreen>
     super.initState();
     _loadingController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2600),
+      duration: AppDimensions.splash.loadingDuration,
     )..forward();
   }
 
@@ -33,15 +34,18 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    final dimensions = AppDimensions.splash;
+    final colors = AppColors.splash;
+
     return Scaffold(
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            return SplashBackground(
+            return AppBackground(
               child: Stack(
                 children: [
                   Positioned(
-                    top: constraints.maxHeight * 0.025,
+                    top: constraints.maxHeight * dimensions.brandingTopFactor,
                     left: 0,
                     right: 0,
                     child: const Center(child: SplashBranding()),
@@ -49,34 +53,36 @@ class _SplashScreenState extends State<SplashScreen>
                   Positioned(
                     left: 0,
                     right: 0,
-                    top: constraints.maxHeight * 0.29,
-                    bottom: constraints.maxHeight * 0.105,
+                    top: constraints.maxHeight * dimensions.illustrationTopFactor,
+                    bottom: constraints.maxHeight * dimensions.illustrationBottomFactor,
                     child: Image.asset(
                       AssetPaths.splashIllustration,
                       fit: BoxFit.contain,
                       alignment: Alignment.bottomCenter,
-                      errorBuilder: (context, error, stackTrace) =>
-                          const _IllustrationFallback(),
+                      errorBuilder: (context, error, stackTrace) => Image.asset(
+                        AssetPaths.childrenReadingTogether,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
                   Positioned(
-                    left: 18,
-                    right: 18,
-                    bottom: 8,
+                    left: dimensions.horizontalInset,
+                    right: dimensions.horizontalInset,
+                    bottom: dimensions.bottomInset,
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Text(
-                          'Learn Urdu Alphabet\nin a Fun Way!',
+                        Text(
+                          'Learn Urdu Alphabet\\nin a Fun Way!',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: AppColors.navy,
-                            fontSize: 15,
-                            height: 1.15,
+                            color: colors.tagline,
+                            fontSize: dimensions.taglineFontSize,
+                            height: dimensions.taglineLineHeight,
                             fontWeight: FontWeight.w900,
                           ),
                         ),
-                        const SizedBox(height: 9),
+                        SizedBox(height: dimensions.taglineLoadingSpacing),
                         SplashLoadingIndicator(
                           progress: CurvedAnimation(
                             parent: _loadingController,
@@ -91,20 +97,6 @@ class _SplashScreenState extends State<SplashScreen>
             );
           },
         ),
-      ),
-    );
-  }
-}
-
-class _IllustrationFallback extends StatelessWidget {
-  const _IllustrationFallback();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Image.asset(
-        AssetPaths.childrenReadingTogether,
-        fit: BoxFit.contain,
       ),
     );
   }
