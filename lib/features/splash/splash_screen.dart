@@ -50,6 +50,7 @@ class _SplashScreenState extends State<SplashScreen>
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) => AppBackground(
+            showGardenDecorations: true,
             child: Stack(
               children: [
                 Positioned(
