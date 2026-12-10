@@ -5,6 +5,7 @@ import '../../core/constants/asset_paths.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/widgets/app_background.dart';
 import '../../core/widgets/app_text.dart';
+import '../../core/services/urdu_tts_service.dart';
 import '../navigation/navigation_screen.dart';
 import 'models/lesson_item.dart';
 import 'widgets/activity_tile.dart';
@@ -125,7 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         subtitle: AppStrings.writingPracticeHint,
                         assetPath: AssetPaths.stackedBooks,
                         tint: AppColors.home.activityColors[1],
-                        onTap: () => _showNotice('Writing Practice'),
+                        onTap: _showNotice,
                       ),
                       ActivityTile(
                         title: AppStrings.learningGames,
@@ -185,11 +186,7 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 Expanded(
                   child: FilledButton.icon(
-                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(AppStrings.pronunciationComingSoon),
-                      ),
-                    ),
+                    onPressed: () => _speakLesson(lesson.urdu),
                     icon: const Icon(Icons.volume_up_rounded),
                     label: const Text(AppStrings.listen),
                   ),
@@ -210,7 +207,15 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _showNotice(String feature) {
+  Future<void> _speakLesson(String text) async {
+    final played = await UrduTtsService.instance.speak(text);
+    if (!mounted || played) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text(AppStrings.urduVoiceUnavailable)),
+    );
+  }
+
+  void _showNotice() {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(AppStrings.writingPracticeComingSoon)),
     );
