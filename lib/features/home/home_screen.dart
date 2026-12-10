@@ -352,31 +352,59 @@ class _LessonCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final d = AppDimensions.home;
+    final cardColor = AppColors.home.lessonCardColors[lesson.colorIndex];
+    final highlight = AppColors.home.lessonCardHighlights[lesson.colorIndex];
     return Material(
-      color: AppColors.home.lessonCardColors[lesson.colorIndex],
+      color: cardColor,
+      elevation: d.lessonCardElevation,
+      shadowColor: AppColors.home.cardShadowColor,
+      surfaceTintColor: AppColors.common.transparent,
       borderRadius: BorderRadius.circular(d.cardRadius),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(d.cardRadius),
-        child: Container(
-          padding: EdgeInsets.all(d.cardPadding),
+        child: Ink(
           decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [highlight, cardColor],
+            ),
             borderRadius: BorderRadius.circular(d.cardRadius),
-            border: Border.all(color: AppColors.home.cardBorder),
-            boxShadow: AppColors.home.cardShadow,
+            border: Border.all(color: AppColors.home.cardHighlightBorder, width: 1.2),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Stack(
             children: [
-              Align(
-                alignment: Alignment.topRight,
-                child: AppIcon(assetPath: lesson.illustration, size: d.lessonIllustrationSize),
+              Positioned(
+                top: d.smallGap,
+                right: d.smallGap,
+                child: Container(
+                  width: d.lessonIllustrationSize + d.itemGap,
+                  height: d.lessonIllustrationSize + d.itemGap,
+                  decoration: BoxDecoration(
+                    color: AppColors.home.iconBubble,
+                    shape: BoxShape.circle,
+                    boxShadow: AppColors.home.iconBubbleShadow,
+                  ),
+                ),
               ),
-              const Spacer(),
-              AppText(lesson.urdu, variant: AppTextVariant.urduHeading,
-                  textDirection: TextDirection.rtl),
-              AppText(lesson.title, variant: AppTextVariant.heading),
-              AppText(lesson.description),
+              Padding(
+                padding: EdgeInsets.all(d.cardPadding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: AppIcon(assetPath: lesson.illustration, size: d.lessonIllustrationSize),
+                    ),
+                    const Spacer(),
+                    AppText(lesson.urdu, variant: AppTextVariant.urduHeading,
+                        textDirection: TextDirection.rtl),
+                    AppText(lesson.title, variant: AppTextVariant.heading),
+                    AppText(lesson.description),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -453,6 +481,88 @@ class _ProgressCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _BottomNavigation extends StatelessWidget {
+  const _BottomNavigation({required this.selectedIndex, required this.onSelected});
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  static const _items = [
+    (label: 'Home', asset: AssetPaths.navHome),
+    (label: 'Learn', asset: AssetPaths.navLearn),
+    (label: 'Games', asset: AssetPaths.navGames),
+    (label: 'Progress', asset: AssetPaths.navProfile),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final d = AppDimensions.home;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(d.navOuterMargin, 0, d.navOuterMargin, d.navBottomMargin),
+      child: Material(
+        color: AppColors.home.navSurface,
+        elevation: d.navElevation,
+        shadowColor: AppColors.home.navShadowColor,
+        borderRadius: BorderRadius.circular(d.navRadius),
+        child: Container(
+          padding: EdgeInsets.fromLTRB(d.navHorizontalPadding, d.navTopPadding,
+              d.navHorizontalPadding, d.navInnerBottomPadding),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(d.navRadius),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [AppColors.home.navHighlight, AppColors.home.navSurface],
+            ),
+            border: Border.all(color: AppColors.home.navBorder),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: List.generate(_items.length, (index) {
+              final item = _items[index];
+              final selected = index == selectedIndex;
+              return Expanded(
+                child: InkWell(
+                  onTap: () => onSelected(index),
+                  borderRadius: BorderRadius.circular(d.navItemRadius),
+                  child: AnimatedContainer(
+                    duration: d.navAnimationDuration,
+                    curve: Curves.easeOutBack,
+                    padding: EdgeInsets.symmetric(vertical: d.navItemVerticalPadding),
+                    decoration: BoxDecoration(
+                      color: selected ? AppColors.home.navSelectedSurface : AppColors.common.transparent,
+                      borderRadius: BorderRadius.circular(d.navItemRadius),
+                      boxShadow: selected ? AppColors.home.navSelectedShadow : null,
+                      border: selected ? Border.all(color: AppColors.home.navSelectedBorder) : null,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AppIcon(
+                          assetPath: item.asset,
+                          size: selected ? d.navSelectedAssetSize : d.navAssetSize,
+                        ),
+                        SizedBox(height: d.navLabelGap),
+                        AppText(
+                          item.label,
+                          variant: AppTextVariant.caption,
+                          style: TextStyle(
+                            color: selected ? AppColors.home.selectedNav : AppColors.home.mutedText,
+                            fontWeight: selected ? FontWeight.w900 : FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }),
+          ),
+        ),
       ),
     );
   }
