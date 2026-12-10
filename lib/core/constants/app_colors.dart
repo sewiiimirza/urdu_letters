@@ -44,6 +44,10 @@ class HomeColors {
   final Color bannerSurface = const Color(0xE6DFF4FF);
   final Color settingsSurface = const Color(0xFFFFFFFF);
   final Color settingsShadow = const Color(0x333B72A8);
+  final Color cardShadowColor = const Color(0x66345F91);
+  final Color cardHighlightBorder = const Color(0xBFFFFFFF);
+  final Color iconBubble = const Color(0x99FFFFFF);
+  final List<BoxShadow> iconBubbleShadow = const [BoxShadow(color: Color(0x33345F91), blurRadius: 10, offset: Offset(0, 4))];
   final List<Color> lessonCardColors = const [
     Color(0xFFFFE6A8), Color(0xFFFFDCEB), Color(0xFFDDF2FF), Color(0xFFE5F8D8),
   ];
@@ -62,7 +66,13 @@ class HomeColors {
   final Color progressSurface = const Color(0xE6F1F8FF);
   final Color progressTrack = const Color(0xFFD7EAF4);
   final Color progressFill = const Color(0xFFFFC928);
-  final Color navSurface = const Color(0xF2F8FCFF);
+  final Color navSurface = const Color(0xFFF9FDFF);
+  final Color navHighlight = const Color(0xFFFFFFFF);
+  final Color navBorder = const Color(0xFFD9ECF8);
+  final Color navSelectedSurface = const Color(0xFFFFFFFF);
+  final Color navSelectedBorder = const Color(0xFFE5D7FA);
+  final Color navShadowColor = const Color(0x66315D91);
+  final List<BoxShadow> navSelectedShadow = const [BoxShadow(color: Color(0x443D2B75), blurRadius: 12, offset: Offset(0, 5))];
   final Color selectedNav = const Color(0xFF8128D5);
   final List<Color> activityColors = const [Color(0xFFE8F5FF), Color(0xFFEAF8E9), Color(0xFFF4E9FF)];
   final List<BoxShadow> cardShadow = const [BoxShadow(color: Color(0x33398DC5), blurRadius: 18, offset: Offset(0, 7))];
