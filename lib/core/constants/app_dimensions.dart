@@ -54,6 +54,8 @@ class OnboardingDimensions {
   final double indicatorRadius = 20;
   final double pageIndicatorGap = 22;
   final double buttonFontSize = 16;
+  final double buttonLabelVerticalPadding = 12;
+  final double skipVerticalPadding = 8;
   final Duration pageTransitionDuration = Duration(milliseconds: 320);
   final Duration indicatorAnimationDuration = Duration(milliseconds: 220);
 }
