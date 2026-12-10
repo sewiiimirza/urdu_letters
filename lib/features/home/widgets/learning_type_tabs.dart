@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_dimensions.dart';
 
-class LearningTypeTabs extends StatelessWidget {
-  const TypeTabs({
+class LearningLearningTypeTabs extends StatelessWidget {
+  const LearningTypeTabs({
     required this.items,
     required this.selectedIndex,
     required this.onSelected,
