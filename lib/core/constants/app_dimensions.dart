@@ -39,6 +39,10 @@ class OnboardingDimensions {
   const OnboardingDimensions();
   final double horizontalPadding = 28;
   final double illustrationHeightFactor = 0.43;
+  final double illustrationTopInset = 12;
+  final double illustrationSideInset = 20;
+  final double illustrationScreenFactor = 0.48;
+  final double cardTextBottomInset = 165;
   final double urduTitleFontSize = 23;
   final double urduTitleEnglishGap = 3;
   final double titleFontSize = 27;
