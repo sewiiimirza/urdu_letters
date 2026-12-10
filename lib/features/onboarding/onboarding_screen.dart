@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/constants/app_dimensions.dart';
 import '../../core/constants/onboarding_content.dart';
 import '../../core/widgets/app_background.dart';
 import 'providers/onboarding_provider.dart';
@@ -31,18 +32,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _next() {
     if (_provider.currentPage < OnboardingContent.pages.length - 1) {
       _pageController.nextPage(
-        duration: const Duration(milliseconds: 320),
+        duration: AppDimensions.onboarding.pageTransitionDuration,
         curve: Curves.easeInOut,
       );
       return;
     }
-    // Home route will be connected when the home feature is implemented.
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Home screen is coming soon.')),
+    );
   }
 
   void _skip() {
     _pageController.animateToPage(
       OnboardingContent.pages.length - 1,
-      duration: const Duration(milliseconds: 320),
+      duration: AppDimensions.onboarding.pageTransitionDuration,
       curve: Curves.easeInOut,
     );
   }
@@ -59,6 +63,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     final isLastPage =
         _provider.currentPage == OnboardingContent.pages.length - 1;
+    final dimensions = AppDimensions.onboarding;
 
     return Scaffold(
       body: SafeArea(
@@ -75,7 +80,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 currentPage: _provider.currentPage,
                 pageCount: OnboardingContent.pages.length,
               ),
-              const SizedBox(height: 22),
+              SizedBox(height: dimensions.pageIndicatorGap),
               OnboardingControls(
                 isLastPage: isLastPage,
                 onSkip: _skip,
