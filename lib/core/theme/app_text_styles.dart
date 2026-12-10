@@ -5,6 +5,12 @@ import '../constants/app_colors.dart';
 abstract final class AppTextStyles {
   AppTextStyles._();
 
+  static const TextStyle logoFallback = TextStyle(
+    color: AppColors.splash.logoFallback,
+    fontSize: 48,
+    height: 0.98,
+    fontWeight: FontWeight.w900,
+  );
   static const TextStyle heading = TextStyle(
     color: AppColors.onboarding.title,
     fontSize: 27,
