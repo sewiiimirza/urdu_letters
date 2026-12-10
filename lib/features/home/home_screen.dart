@@ -256,9 +256,9 @@ class _WelcomeCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AppText('Urdu Qaida', variant: AppTextVariant.heading),
+                const AppText('Urdu Qaida', variant: AppTextVariant.heading, style: TextStyle(shadows: [Shadow(color: Color(0x668A69B8), blurRadius: 5, offset: Offset(0, 3))])),
                 SizedBox(height: d.smallGap),
-                const AppText('Learn • Practice • Play'),
+                const AppText('Learn • Practice • Play', style: TextStyle(shadows: [Shadow(color: Color(0x55FFFFFF), blurRadius: 3, offset: Offset(0, 1))])),
                 SizedBox(height: d.itemGap),
                 SizedBox(
                   height: d.buttonHeight,
