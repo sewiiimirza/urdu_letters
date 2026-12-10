@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/asset_paths.dart';
+import '../../core/constants/app_strings.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../core/routes/app_routes.dart';
@@ -8,7 +9,7 @@ import '../../core/widgets/app_text.dart';
 import 'widgets/splash_branding.dart';
 import 'widgets/splash_loading_indicator.dart';
 
-class SplashScreen extends StatefulWidget {
+// Splash screen: app entry animation and transition to onboarding.\nclass SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   @override
