@@ -18,6 +18,7 @@ class OnboardingControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dimensions = AppDimensions.onboarding;
+    final colors = AppColors.onboarding;
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -32,9 +33,12 @@ class OnboardingControls extends StatelessWidget {
             child: ElevatedButton(
               onPressed: onNext,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.onboarding.primaryButton,
-                foregroundColor: AppColors.onboarding.primaryButtonText,
-                elevation: 4,
+                backgroundColor: colors.button,
+                foregroundColor: colors.buttonText,
+                elevation: dimensions.buttonElevation,
+                padding: EdgeInsets.symmetric(
+                  vertical: dimensions.buttonLabelVerticalPadding,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(dimensions.buttonRadius),
                 ),
@@ -43,20 +47,27 @@ class OnboardingControls extends StatelessWidget {
                 isLastPage
                     ? OnboardingContent.getStarted
                     : OnboardingContent.next,
-                style: const TextStyle(fontWeight: FontWeight.w800),
+                style: TextStyle(
+                  fontSize: dimensions.buttonFontSize,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
           ),
-          TextButton(
-            onPressed: onSkip,
-            child: const Text(
-              OnboardingContent.skip,
-              style: TextStyle(
-                color: AppColors.onboarding.skipText,
-                fontWeight: FontWeight.w800,
+          if (!isLastPage)
+            TextButton(
+              onPressed: onSkip,
+              style: TextButton.styleFrom(
+                foregroundColor: colors.skipText,
+                padding: EdgeInsets.symmetric(
+                  vertical: dimensions.skipVerticalPadding,
+                ),
+              ),
+              child: const Text(
+                OnboardingContent.skip,
+                style: TextStyle(fontWeight: FontWeight.w800),
               ),
             ),
-          ),
         ],
       ),
     );
