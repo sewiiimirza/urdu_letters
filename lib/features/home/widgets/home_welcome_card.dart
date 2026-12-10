@@ -1,5 +1,6 @@
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_dimensions.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/asset_paths.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/app_card.dart';
@@ -47,15 +48,15 @@ class HomeHomeWelcomeCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AppText('Urdu Qaida', variant: AppTextVariant.heading, style: AppTypography.homeHeroTitle),
+                const AppText(AppStrings.appName, variant: AppTextVariant.heading, style: AppTypography.homeHeroTitle),
                 SizedBox(height: d.smallGap),
-                const AppText('Learn • Practice • Play', style: AppTypography.homeHeroSubtitle),
+                const AppText(AppStrings.heroTagline, style: AppTypography.homeHeroSubtitle),
                 SizedBox(height: d.itemGap),
                 SizedBox(
                   height: d.buttonHeight,
                   child: FilledButton(
                     onPressed: onContinue,
-                    child: const Text('Continue Learning'),
+                    child: const Text(AppStrings.continueLearning),
                   ),
                 ),
               ],
