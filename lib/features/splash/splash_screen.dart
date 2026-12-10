@@ -9,7 +9,8 @@ import '../../core/widgets/app_text.dart';
 import 'widgets/splash_branding.dart';
 import 'widgets/splash_loading_indicator.dart';
 
-// Splash screen: app entry animation and transition to onboarding.\nclass SplashScreen extends StatefulWidget {
+// Splash screen: app entry animation and transition to onboarding.
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   @override
