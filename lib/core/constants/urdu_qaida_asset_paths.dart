@@ -38,9 +38,9 @@ class UrduQaidaAssetPaths {
   static const String wao = 'assets/urdu_alphabet/wao.png';
   static const String chotiHaa = 'assets/urdu_alphabet/choti_haa.png';
   static const String doChashmiHaa = 'assets/urdu_alphabet/do_chashmi_haa.png';
-  static const String hamza = 'assets/urdu_alphabet/hamza.png';
-  static const String chotiYe = 'assets/urdu_alphabet/choti_ye.png';
-  static const String bariYe = 'assets/urdu_alphabet/bari_ye.png';
+  static const String hamza = 'assets/urdu_alphabet/hamza.png'; // ء — چائے
+  static const String chotiYe = 'assets/urdu_alphabet/choti_ye.png'; // ی — یاک
+  static const String bariYe = 'assets/urdu_alphabet/bari_ye.png'; // ے — بچے
 
   static const String alifCard = 'assets/urdu_alphabet_cards/alif_card.png';
   static const String bayCard = 'assets/urdu_alphabet_cards/bay_card.png';
