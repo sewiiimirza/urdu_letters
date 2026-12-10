@@ -11,6 +11,7 @@ import 'widgets/onboarding_controls.dart';
 import 'widgets/onboarding_page_indicator.dart';
 import 'widgets/onboarding_page_view.dart';
 
+// Onboarding screen: page flow, layout composition and navigation to Home.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
