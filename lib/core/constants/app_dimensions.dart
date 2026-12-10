@@ -133,6 +133,8 @@ class HomeDimensions {
   final double settingsIconSize = 23;
   final double lessonIllustrationSize = 76;
   final double lessonCardElevation = 12;
+  final double heroElevation = 16;
+  final double activityElevation = 10;
   final double navOuterMargin = 12;
   final double navBottomMargin = 10;
   final double navElevation = 18;
