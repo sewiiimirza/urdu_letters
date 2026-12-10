@@ -48,9 +48,9 @@ class HomeHomeWelcomeCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AppText(AppStrings.appName, variant: AppTextVariant.heading, style: AppTypography.homeHeroTitle),
+                AppText(AppStrings.appName, variant: AppTextVariant.heading, style: AppTypography.homeHeroTitle),
                 SizedBox(height: d.smallGap),
-                const AppText(AppStrings.heroTagline, style: AppTypography.homeHeroSubtitle),
+                AppText(AppStrings.heroTagline, style: AppTypography.homeHeroSubtitle),
                 SizedBox(height: d.itemGap),
                 SizedBox(
                   height: d.buttonHeight,
