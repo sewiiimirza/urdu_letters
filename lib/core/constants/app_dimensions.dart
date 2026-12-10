@@ -4,6 +4,7 @@ abstract final class AppDimensions {
   static const splash = SplashDimensions();
   static const onboarding = OnboardingDimensions();
   static const background = BackgroundDimensions();
+  static const home = HomeDimensions();
 }
 
 class SplashDimensions {
@@ -113,4 +114,34 @@ class BackgroundDimensions {
   final double gardenPatchWidth = 158;
   final double gardenPatchHeight = 120;
   final double gardenHillHeight = 66;
+}
+
+class HomeDimensions {
+  const HomeDimensions();
+  final double pagePadding = 18;
+  final double topPadding = 12;
+  final double contentBottomPadding = 22;
+  final double sectionGap = 22;
+  final double itemGap = 10;
+  final double smallGap = 5;
+  final double cardPadding = 14;
+  final double cardRadius = 24;
+  final double bannerRadius = 30;
+  final double avatarRadius = 25;
+  final double avatarIconSize = 42;
+  final double heroIllustrationSize = 116;
+  final double buttonHeight = 42;
+  final double lessonCardHeight = 158;
+  final double lessonEmojiSize = 30;
+  final double activityIconSize = 32;
+  final double progressRadius = 20;
+  final double progressHeight = 9;
+  final double navRadius = 26;
+  final double navTopPadding = 10;
+  final double navBottomPadding = 24;
+  final double navItemPadding = 9;
+  final double navIconSize = 23;
+  final double sheetRadius = 30;
+  final double sheetTopPadding = 28;
+  final double sheetBottomPadding = 30;
 }
