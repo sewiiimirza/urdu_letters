@@ -129,6 +129,15 @@ class HomeDimensions {
   final double bannerRadius = 30;
   final double avatarRadius = 25;
   final double avatarIconSize = 42;
+  final double settingsButtonSize = 44;
+  final double settingsIconSize = 23;
+  final double lessonIllustrationSize = 76;
+  final double lessonCardElevation = 8;
+  final double heroGardenHeight = 36;
+  final double heroCharacterSize = 138;
+  final double heroFlowerSize = 54;
+  final double navAssetSize = 32;
+  final double navSelectedAssetSize = 38;
   final double heroIllustrationSize = 116;
   final double buttonHeight = 42;
   final double lessonCardHeight = 158;
