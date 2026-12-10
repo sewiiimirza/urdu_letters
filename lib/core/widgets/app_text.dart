@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_text_styles.dart';
 
-enum AppTextVariant { heading, urduHeading, body, button, caption, splashTagline }
+enum AppTextVariant { logoFallback, heading, urduHeading, body, button, caption, splashTagline }
 
 class AppText extends StatelessWidget {
   const AppText(
@@ -22,6 +22,7 @@ class AppText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final baseStyle = switch (variant) {
+      AppTextVariant.logoFallback => AppTextStyles.logoFallback,
       AppTextVariant.heading => AppTextStyles.heading,
       AppTextVariant.urduHeading => AppTextStyles.urduHeading,
       AppTextVariant.body => AppTextStyles.body,
