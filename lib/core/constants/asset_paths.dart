@@ -58,8 +58,6 @@ class AssetPaths {
   static const String butterfly = 'assets/objects/butterfly.png';
   static const String goat = 'assets/objects/goat.png';
   static const String kite = 'assets/objects/kite.png';
-  static const String mango = 'assets/objects/mango.png';
-  static const String pomegranate = 'assets/objects/pomegranate.png';
   static const String sun = 'assets/objects/sun.png';
   static const String tree = 'assets/objects/tree.png';
 
@@ -70,7 +68,6 @@ class AssetPaths {
   static const String gardenRocks = 'assets/decorations/garden_rocks.png';
   static const String grassAndStones = 'assets/decorations/grass_and_stones.png';
   static const String greenHill = 'assets/decorations/green_hill.png';
-  static const String stackedBooks = 'assets/decorations/stacked_books.png';
   static const String woodenFence = 'assets/decorations/wooden_fence.png';
   static const String woodenSign = 'assets/decorations/wooden_sign.png';
 }
