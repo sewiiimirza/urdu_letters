@@ -13,7 +13,7 @@
 - ز اور ژ الگ حروف ہیں: ز = زیور، ژ = ژالہ
 
 ## Folder layout
-- `assets/urdu_alphabet/` — 39 انفرادی illustration assets
+- `assets/urdu_alphabet/` — 40 image files (39 learning entries کے لیے، ایک اضافی image file سمیت)
 - `assets/urdu_alphabet_cards/` — 39 labeled flashcards
 - `assets/combined_sounds/` — آٹھ دو چشمی ھ combinations
 - `assets/combined_sounds_cards/` — matching combination cards
