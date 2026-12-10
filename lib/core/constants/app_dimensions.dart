@@ -32,7 +32,7 @@ class SplashDimensions {
   final double loadingRadius = 20;
   final double loadingLabelSpacing = 7;
   final double loadingLabelFontSize = 12;
-  final Duration loadingDuration = Duration(milliseconds: 2600);
+  final Duration loadingDuration = Duration(milliseconds: 4200);
 }
 
 class OnboardingDimensions {
@@ -77,6 +77,13 @@ class OnboardingDimensions {
 
 class BackgroundDimensions {
   const BackgroundDimensions();
+  final double topCloudsTop = 18;
+  final double topCloudsLeft = -18;
+  final double topCloudsWidth = 190;
+  final double topCloudsHeight = 92;
+  final double topTreeTop = 145;
+  final double topTreeRight = -34;
+  final double topTreeSize = 112;
   final double cloudOneTop = 42;
   final double cloudOneLeft = -28;
   final double cloudOneWidth = 116;
