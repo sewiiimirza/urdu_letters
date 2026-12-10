@@ -6,6 +6,7 @@ import '../../core/widgets/app_background.dart';
 import '../../core/widgets/app_card.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_text.dart';
+import '../../core/theme/app_typography.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -256,9 +257,9 @@ class _WelcomeCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AppText('Urdu Qaida', variant: AppTextVariant.heading, style: TextStyle(shadows: [Shadow(color: Color(0x668A69B8), blurRadius: 5, offset: Offset(0, 3))])),
+                const AppText('Urdu Qaida', variant: AppTextVariant.heading, style: AppTypography.homeHeroTitle),
                 SizedBox(height: d.smallGap),
-                const AppText('Learn • Practice • Play', style: TextStyle(shadows: [Shadow(color: Color(0x55FFFFFF), blurRadius: 3, offset: Offset(0, 1))])),
+                const AppText('Learn • Practice • Play', style: AppTypography.homeHeroSubtitle),
                 SizedBox(height: d.itemGap),
                 SizedBox(
                   height: d.buttonHeight,
