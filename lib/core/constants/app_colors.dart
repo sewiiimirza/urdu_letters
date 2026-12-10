@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Central registry for all feature-specific colors.
+/// All UI colors are centralized here, grouped by feature.
 abstract final class AppColors {
   AppColors._();
-
   static const splash = SplashColors();
   static const onboarding = OnboardingColors();
   static const common = CommonColors();
@@ -18,9 +17,10 @@ class SplashColors {
   final Color progressFill = const Color(0xFFFFC928);
   final Color cloud = const Color(0xD1FFFFFF);
   final Color cloudShadow = const Color(0x1A398DC5);
-  final Color logoShadow = const Color(0x334B2A85);
-  final Color qaidaBadge = const Color(0xFFFFD52A);
+  final Color brandingPill = const Color(0xFFFFD52A);
+  final Color shadow = const Color(0x334B2A85);
   final Color tagline = const Color(0xFF21105F);
+  final Color logoFallback = const Color(0xFF21105F);
 }
 
 class OnboardingColors {
