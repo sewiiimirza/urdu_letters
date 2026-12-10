@@ -6,6 +6,11 @@ abstract final class AppStrings {
   static const heroTagline = 'Learn • Practice • Play';
   static const continueLearning = 'Continue Learning';
 
+  static const navHome = 'Home';
+  static const navLearn = 'Learn';
+  static const navGames = 'Games';
+  static const navProgress = 'Progress';
+
   static const greeting = 'Hello, Learner! 👋';
   static const greetingSubtitle = 'Ready for a little learning?';
   static const chooseLearningPath = 'Choose your learning path';
