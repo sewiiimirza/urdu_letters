@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
+import '../constants/app_dimensions.dart';
 
-/// Reusable code-drawn background shared by splash and onboarding screens.
+/// Reusable, code-drawn sky background shared by app entry screens.
 class AppBackground extends StatelessWidget {
   const AppBackground({super.key, required this.child});
-
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
+    final dimensions = AppDimensions.background;
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -20,9 +21,21 @@ class AppBackground extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const Positioned(top: 42, left: -28, child: _Cloud(width: 116, height: 42)),
-          const Positioned(top: 88, right: -22, child: _Cloud(width: 104, height: 38)),
-          const Positioned(top: 160, left: -42, child: _Cloud(width: 110, height: 38)),
+          Positioned(
+            top: dimensions.cloudOneTop,
+            left: dimensions.cloudOneLeft,
+            child: _Cloud(width: dimensions.cloudOneWidth, height: dimensions.cloudOneHeight),
+          ),
+          Positioned(
+            top: dimensions.cloudTwoTop,
+            right: dimensions.cloudTwoRight,
+            child: _Cloud(width: dimensions.cloudTwoWidth, height: dimensions.cloudTwoHeight),
+          ),
+          Positioned(
+            top: dimensions.cloudThreeTop,
+            left: dimensions.cloudThreeLeft,
+            child: _Cloud(width: dimensions.cloudThreeWidth, height: dimensions.cloudThreeHeight),
+          ),
           child,
         ],
       ),
@@ -32,24 +45,24 @@ class AppBackground extends StatelessWidget {
 
 class _Cloud extends StatelessWidget {
   const _Cloud({required this.width, required this.height});
-
   final double width;
   final double height;
 
   @override
   Widget build(BuildContext context) {
+    final dimensions = AppDimensions.background;
     return SizedBox(
       width: width,
       height: height,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: AppColors.splash.cloud,
-          borderRadius: BorderRadius.circular(40),
+          borderRadius: BorderRadius.circular(dimensions.cloudRadius),
           boxShadow: [
             BoxShadow(
               color: AppColors.splash.cloudShadow,
-              blurRadius: 12,
-              offset: const Offset(0, 5),
+              blurRadius: dimensions.cloudShadowBlur,
+              offset: Offset(0, dimensions.cloudShadowOffset),
             ),
           ],
         ),
