@@ -20,18 +20,18 @@ class _HomeScreenState extends State<HomeScreen> {
 
   static const _types = ['Huroof', 'Harakat', 'Jor Tor', 'Alfaaz'];
   static const _lessons = [
-    [_Lesson('Alif', 'ا', 'Recognize Alif and learn its sound', '🔤'),
-     _Lesson('Bay', 'ب', 'Listen and practice Bay', '📘'),
-     _Lesson('Pay', 'پ', 'Recognize and pronounce Pay', '✏️'),
-     _Lesson('Tay', 'ت', 'Explore the letter Tay', '🌟')],
-    [_Lesson('Zabar', 'َ', 'Learn the short “a” sound', '🔊'),
-     _Lesson('Zer', 'ِ', 'Learn the short “i” sound', '🎧'),
-     _Lesson('Pesh', 'ُ', 'Learn the short “u” sound', '🗣️')],
-    [_Lesson('Join letters', 'اب', 'Blend two letters together', '🧩'),
-     _Lesson('Build a word', 'بابا', 'Read a word by joining sounds', '🧱')],
-    [_Lesson('Anaar', 'انار', 'Read the word with its picture', '🍎'),
-     _Lesson('Aam', 'آم', 'Listen, read and repeat', '🥭'),
-     _Lesson('Kitaab', 'کتاب', 'Break a word into letters', '📚')],
+    [_Lesson('Alif', 'ا', 'Recognize Alif and learn its sound', AssetPaths.alifCard, 0),
+     _Lesson('Bay', 'ب', 'Listen and practice Bay', AssetPaths.bayCard, 1),
+     _Lesson('Pay', 'پ', 'Recognize and pronounce Pay', AssetPaths.payCard, 2),
+     _Lesson('Tay', 'ت', 'Explore the letter Tay', AssetPaths.tayCard, 3)],
+    [_Lesson('Zabar', 'َ', 'Learn the short “a” sound', AssetPaths.volume, 0),
+     _Lesson('Zer', 'ِ', 'Learn the short “i” sound', AssetPaths.microphone, 1),
+     _Lesson('Pesh', 'ُ', 'Learn the short “u” sound', AssetPaths.play, 2)],
+    [_Lesson('Join letters', 'اب', 'Blend two letters together', AssetPaths.stackedBooks, 2),
+     _Lesson('Build a word', 'بابا', 'Read a word by joining sounds', AssetPaths.childrenReadingTogether, 3)],
+    [_Lesson('Anaar', 'انار', 'Read the word with its picture', AssetPaths.pomegranate, 0),
+     _Lesson('Aam', 'آم', 'Listen, read and repeat', AssetPaths.mango, 1),
+     _Lesson('Kitaab', 'کتاب', 'Break a word into letters', AssetPaths.stackedBooks, 2)],
   ];
 
   void _openLesson(_Lesson lesson) {
@@ -142,21 +142,21 @@ class _HomeScreenState extends State<HomeScreen> {
                       _ActivityTile(
                         title: 'Listen & Pronounce',
                         subtitle: 'Tap a letter or word to hear it',
-                        icon: Icons.record_voice_over_rounded,
+                        assetPath: AssetPaths.microphone,
                         tint: AppColors.home.activityColors[0],
                         onTap: () => setState(() => _learningIndex = 0),
                       ),
                       _ActivityTile(
                         title: 'Writing Practice',
                         subtitle: 'Trace letters with your finger',
-                        icon: Icons.draw_rounded,
+                        assetPath: AssetPaths.stackedBooks,
                         tint: AppColors.home.activityColors[1],
                         onTap: () => _showNotice('Writing Practice'),
                       ),
                       _ActivityTile(
                         title: 'Learning Games & Quiz',
                         subtitle: 'Match, arrange and test your skills',
-                        icon: Icons.extension_rounded,
+                        assetPath: AssetPaths.navGames,
                         tint: AppColors.home.activityColors[2],
                         onTap: () => setState(() => _navIndex = 2),
                       ),
@@ -205,9 +205,20 @@ class _Header extends StatelessWidget {
             ],
           ),
         ),
-        IconButton(
-          onPressed: () {},
-          icon: Icon(Icons.settings_rounded, color: AppColors.home.icon),
+        Material(
+          color: AppColors.home.settingsSurface,
+          shape: const CircleBorder(),
+          elevation: d.lessonCardElevation / 2,
+          shadowColor: AppColors.home.settingsShadow,
+          child: SizedBox(
+            width: d.settingsButtonSize,
+            height: d.settingsButtonSize,
+            child: IconButton(
+              onPressed: () {},
+              icon: Icon(Icons.settings_rounded, color: AppColors.home.icon,
+                  size: d.settingsIconSize),
+            ),
+          ),
         ),
       ],
     );
@@ -226,7 +237,20 @@ class _WelcomeCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(d.bannerRadius),
       boxShadow: AppColors.home.cardShadow,
       padding: EdgeInsets.all(d.cardPadding),
-      child: Row(
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned(
+            right: -d.cardPadding,
+            bottom: -d.cardPadding,
+            child: AppIcon(assetPath: AssetPaths.flowerPatch, size: d.heroGardenHeight * 2.5),
+          ),
+          Positioned(
+            right: d.heroGardenHeight,
+            top: -d.cardPadding,
+            child: AppIcon(assetPath: AssetPaths.butterfly, size: d.heroFlowerSize * 0.55),
+          ),
+          Row(
         children: [
           Expanded(
             child: Column(
@@ -247,7 +271,9 @@ class _WelcomeCard extends StatelessWidget {
             ),
           ),
           SizedBox(width: d.itemGap),
-          AppIcon(assetPath: AssetPaths.childrenReadingTogether, size: d.heroIllustrationSize),
+          AppIcon(assetPath: AssetPaths.childrenReadingTogether, size: d.heroCharacterSize),
+        ],
+      ),
         ],
       ),
     );
@@ -309,11 +335,12 @@ class _TypeTabs extends StatelessWidget {
 }
 
 class _Lesson {
-  const _Lesson(this.title, this.urdu, this.description, this.emoji);
+  const _Lesson(this.title, this.urdu, this.description, this.illustration, this.colorIndex);
   final String title;
   final String urdu;
   final String description;
-  final String emoji;
+  final String illustration;
+  final int colorIndex;
 }
 
 class _LessonCard extends StatelessWidget {
@@ -325,7 +352,7 @@ class _LessonCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final d = AppDimensions.home;
     return Material(
-      color: AppColors.home.cardSurface,
+      color: AppColors.home.lessonCardColors[lesson.colorIndex],
       borderRadius: BorderRadius.circular(d.cardRadius),
       child: InkWell(
         onTap: onTap,
@@ -340,7 +367,10 @@ class _LessonCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(lesson.emoji, style: TextStyle(fontSize: d.lessonEmojiSize)),
+              Align(
+                alignment: Alignment.topRight,
+                child: AppIcon(assetPath: lesson.illustration, size: d.lessonIllustrationSize),
+              ),
               const Spacer(),
               AppText(lesson.urdu, variant: AppTextVariant.urduHeading,
                   textDirection: TextDirection.rtl),
@@ -358,13 +388,13 @@ class _ActivityTile extends StatelessWidget {
   const _ActivityTile({
     required this.title,
     required this.subtitle,
-    required this.icon,
+    required this.assetPath,
     required this.tint,
     required this.onTap,
   });
   final String title;
   final String subtitle;
-  final IconData icon;
+  final String assetPath;
   final Color tint;
   final VoidCallback onTap;
 
@@ -379,7 +409,7 @@ class _ActivityTile extends StatelessWidget {
         boxShadow: AppColors.home.cardShadow,
         child: ListTile(
           onTap: onTap,
-          leading: Icon(icon, color: AppColors.home.icon, size: d.activityIconSize),
+          leading: AppIcon(assetPath: assetPath, size: d.activityIconSize),
           title: AppText(title, variant: AppTextVariant.heading),
           subtitle: AppText(subtitle),
           trailing: Icon(Icons.chevron_right_rounded, color: AppColors.home.icon),
@@ -433,10 +463,10 @@ class _BottomNavigation extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = [
-    (label: 'Home', icon: Icons.home_rounded),
-    (label: 'Learn', icon: Icons.menu_book_rounded),
-    (label: 'Games', icon: Icons.sports_esports_rounded),
-    (label: 'Progress', icon: Icons.emoji_events_rounded),
+    (label: 'Home', asset: AssetPaths.navHome),
+    (label: 'Learn', asset: AssetPaths.navLearn),
+    (label: 'Games', asset: AssetPaths.navGames),
+    (label: 'Progress', asset: AssetPaths.navRewards),
   ];
 
   @override
@@ -462,9 +492,8 @@ class _BottomNavigation extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(item.icon,
-                      color: selected ? AppColors.home.selectedNav : AppColors.home.mutedText,
-                      size: d.navIconSize),
+                  AppIcon(assetPath: item.asset,
+                      size: selected ? d.navSelectedAssetSize : d.navAssetSize),
                   AppText(item.label, variant: AppTextVariant.caption,
                       style: TextStyle(color: selected ? AppColors.home.selectedNav : AppColors.home.mutedText)),
                 ],
