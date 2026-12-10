@@ -16,6 +16,7 @@ import 'widgets/learning_type_tabs.dart';
 import 'widgets/lesson_card.dart';
 import 'widgets/progress_card.dart';
 
+// Home screen: compose reusable home widgets and delegate lesson speech to the TTS service.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
