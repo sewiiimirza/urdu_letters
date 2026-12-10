@@ -16,6 +16,7 @@ class OnboardingPageView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dimensions = AppDimensions.onboarding;
+    final colors = AppColors.onboarding;
 
     return PageView.builder(
       controller: pageController,
@@ -36,28 +37,29 @@ class OnboardingPageView extends StatelessWidget {
                   child: Image.asset(
                     page.image,
                     fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                    errorBuilder: (context, error, stackTrace) =>
+                        const SizedBox.shrink(),
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: dimensions.illustrationTitleGap),
               Text(
                 page.title,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppColors.onboarding.title,
+                  color: colors.title,
                   fontSize: dimensions.titleFontSize,
                   fontWeight: FontWeight.w900,
                 ),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: dimensions.titleDescriptionGap),
               Text(
                 page.description,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppColors.onboarding.description,
+                  color: colors.description,
                   fontSize: dimensions.descriptionFontSize,
-                  height: 1.45,
+                  height: dimensions.descriptionLineHeight,
                   fontWeight: FontWeight.w600,
                 ),
               ),
