@@ -17,22 +17,22 @@ class SplashDimensions {
   final double logoHeight = 150;
   final double logoFallbackFontSize = 48;
   final double logoFallbackLineHeight = 0.98;
-  final double brandingGap = 2;
-  final double qaidaHorizontalPadding = 25;
-  final double qaidaVerticalPadding = 8;
-  final double qaidaRadius = 24;
-  final double qaidaFontSize = 23;
-  final double logoShadowBlur = 7;
-  final double logoShadowOffset = 3;
+  final double brandingPillSpacing = 2;
+  final double brandingPillHorizontalPadding = 25;
+  final double brandingPillVerticalPadding = 8;
+  final double brandingPillRadius = 24;
+  final double brandingShadowBlur = 7;
+  final double brandingShadowOffset = 3;
+  final double urduTitleFontSize = 23;
   final double taglineFontSize = 15;
   final double taglineLineHeight = 1.15;
   final double taglineLoadingSpacing = 9;
   final double loadingWidth = 150;
   final double loadingHeight = 10;
   final double loadingRadius = 20;
-  final double loadingLabelGap = 7;
+  final double loadingLabelSpacing = 7;
   final double loadingLabelFontSize = 12;
-  final Duration loadingDuration = const Duration(milliseconds: 2600);
+  final Duration loadingDuration = Duration(milliseconds: 2600);
 }
 
 class OnboardingDimensions {
@@ -54,8 +54,8 @@ class OnboardingDimensions {
   final double indicatorRadius = 20;
   final double pageIndicatorGap = 22;
   final double buttonFontSize = 16;
-  final Duration pageTransitionDuration = const Duration(milliseconds: 320);
-  final Duration indicatorAnimationDuration = const Duration(milliseconds: 220);
+  final Duration pageTransitionDuration = Duration(milliseconds: 320);
+  final Duration indicatorAnimationDuration = Duration(milliseconds: 220);
 }
 
 class BackgroundDimensions {
