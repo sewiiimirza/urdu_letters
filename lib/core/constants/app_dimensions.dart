@@ -3,6 +3,7 @@ abstract final class AppDimensions {
   AppDimensions._();
   static const splash = SplashDimensions();
   static const onboarding = OnboardingDimensions();
+  static const background = BackgroundDimensions();
 }
 
 class SplashDimensions {
@@ -55,4 +56,23 @@ class OnboardingDimensions {
   final double buttonFontSize = 16;
   final Duration pageTransitionDuration = const Duration(milliseconds: 320);
   final Duration indicatorAnimationDuration = const Duration(milliseconds: 220);
+}
+
+class BackgroundDimensions {
+  const BackgroundDimensions();
+  final double cloudOneTop = 42;
+  final double cloudOneLeft = -28;
+  final double cloudOneWidth = 116;
+  final double cloudOneHeight = 42;
+  final double cloudTwoTop = 88;
+  final double cloudTwoRight = -22;
+  final double cloudTwoWidth = 104;
+  final double cloudTwoHeight = 38;
+  final double cloudThreeTop = 160;
+  final double cloudThreeLeft = -42;
+  final double cloudThreeWidth = 110;
+  final double cloudThreeHeight = 38;
+  final double cloudRadius = 40;
+  final double cloudShadowBlur = 12;
+  final double cloudShadowOffset = 5;
 }
