@@ -13,6 +13,6 @@ abstract final class AppTheme {
           primary: AppColors.onboarding.button,
           secondary: AppColors.splash.progressFill,
         ),
-        fontFamily: 'Nunito',
+        
       );
 }
