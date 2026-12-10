@@ -143,7 +143,7 @@ class HomeDimensions {
   final double navItemRadius = 20;
   final double navItemVerticalPadding = 8;
   final double navLabelGap = 2;
-  final Duration navAnimationDuration = Duration(milliseconds: 260);
+  final Duration navAnimationDuration = const Duration(milliseconds: 260);
   final double heroGardenHeight = 36;
   final double heroCharacterSize = 138;
   final double heroFlowerSize = 54;
