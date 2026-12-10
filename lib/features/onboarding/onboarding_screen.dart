@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/routes/app_routes.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../core/constants/asset_paths.dart';
 import '../../core/constants/onboarding_content.dart';
@@ -40,9 +41,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       );
       return;
     }
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Home screen is coming soon.')),
-    );
+    Navigator.of(context).pushReplacementNamed(AppRoutes.home);
   }
 
   void _skip() {
