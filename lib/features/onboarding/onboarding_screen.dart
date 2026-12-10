@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_dimensions.dart';
+import '../../core/constants/app_colors.dart';
 import '../../core/constants/onboarding_content.dart';
 import '../../core/widgets/app_background.dart';
 import 'providers/onboarding_provider.dart';
@@ -61,32 +62,67 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final dimensions = AppDimensions.onboarding;
     final isLastPage =
         _provider.currentPage == OnboardingContent.pages.length - 1;
-    final dimensions = AppDimensions.onboarding;
 
     return Scaffold(
       body: SafeArea(
-        child: AppBackground(
-          child: Column(
-            children: [
-              Expanded(
-                child: OnboardingPageView(
-                  pageController: _pageController,
-                  onPageChanged: _provider.setPage,
+        child: LayoutBuilder(
+          builder: (context, constraints) => AppBackground(
+            showGardenDecorations: true,
+            child: Stack(
+              children: [
+                Positioned(
+                  left: dimensions.cardSideInset,
+                  right: dimensions.cardSideInset,
+                  bottom: 0,
+                  height: constraints.maxHeight * dimensions.cardHeightFactor,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: AppColors.common.white,
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(dimensions.cardTopRadius),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.splash.cloudShadow,
+                          blurRadius: 16,
+                          offset: const Offset(0, -3),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-              OnboardingPageIndicator(
-                currentPage: _provider.currentPage,
-                pageCount: OnboardingContent.pages.length,
-              ),
-              SizedBox(height: dimensions.pageIndicatorGap),
-              OnboardingControls(
-                isLastPage: isLastPage,
-                onSkip: _skip,
-                onNext: _next,
-              ),
-            ],
+                Positioned.fill(
+                  bottom: dimensions.pageContentBottomInset,
+                  child: OnboardingPageView(
+                    pageController: _pageController,
+                    onPageChanged: _provider.setPage,
+                  ),
+                ),
+                Positioned(
+                  left: dimensions.controlsHorizontalPadding,
+                  right: dimensions.controlsHorizontalPadding,
+                  bottom: dimensions.controlsBottomPadding,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      OnboardingPageIndicator(
+                        currentPage: _provider.currentPage,
+                        pageCount: OnboardingContent.pages.length,
+                      ),
+                      SizedBox(height: dimensions.pageIndicatorGap),
+                      OnboardingControls(
+                        isLastPage: isLastPage,
+                        onSkip: _skip,
+                        onNext: _next,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
