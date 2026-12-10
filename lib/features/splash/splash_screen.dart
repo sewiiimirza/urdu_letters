@@ -4,6 +4,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_dimensions.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/widgets/app_background.dart';
+import '../../core/widgets/app_text.dart';
 import 'widgets/splash_branding.dart';
 import 'widgets/splash_loading_indicator.dart';
 
@@ -25,7 +26,6 @@ class _SplashScreenState extends State<SplashScreen>
       vsync: this,
       duration: AppDimensions.splash.loadingDuration,
     )..addStatusListener(_handleLoadingStatus);
-
     _loadingController.forward();
   }
 
@@ -44,8 +44,6 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     final dimensions = AppDimensions.splash;
-    final colors = AppColors.splash;
-
     return Scaffold(
       body: SafeArea(
         child: LayoutBuilder(
@@ -63,7 +61,8 @@ class _SplashScreenState extends State<SplashScreen>
                   left: 0,
                   right: 0,
                   top: constraints.maxHeight * dimensions.illustrationTopFactor,
-                  bottom: constraints.maxHeight * dimensions.illustrationBottomFactor,
+                  bottom: constraints.maxHeight *
+                      dimensions.illustrationBottomFactor,
                   child: Image.asset(
                     AssetPaths.splashIllustration,
                     fit: BoxFit.contain,
@@ -81,15 +80,10 @@ class _SplashScreenState extends State<SplashScreen>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
+                      const AppText(
                         'Learn Urdu Alphabet\nin a Fun Way!',
+                        variant: AppTextVariant.splashTagline,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: colors.tagline,
-                          fontSize: dimensions.taglineFontSize,
-                          height: dimensions.taglineLineHeight,
-                          fontWeight: FontWeight.w900,
-                        ),
                       ),
                       SizedBox(height: dimensions.taglineLoadingSpacing),
                       SplashLoadingIndicator(
